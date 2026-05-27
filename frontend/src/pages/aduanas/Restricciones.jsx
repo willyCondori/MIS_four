@@ -10,7 +10,7 @@ const Restricciones = () => {
     const fetchData = async () => {
       try {
         const res = await getRestricciones();
-        setData(res.data);
+        setData(res.data.results);
       } catch (err) {
         setError("Error al cargar restricciones");
         console.error(err);
@@ -22,69 +22,48 @@ const Restricciones = () => {
     fetchData();
   }, []);
 
-  if (loading)
-    return <p className="text-white">Cargando restricciones...</p>;
-
-  if (error)
-    return <p className="text-red-500">{error}</p>;
+  if (loading) return <p className="text-gray-300">Cargando restricciones...</p>;
+  if (error) return <p className="text-red-500">{error}</p>;
 
   return (
-    <div className="p-4 text-white">
+    <div className="aduanas-table-container">
+
       <h2 className="text-2xl font-bold mb-4">
         Restricciones Aduaneras
       </h2>
 
       <div className="overflow-x-auto">
-        <table className="w-full border border-gray-600 text-sm">
-          <thead className="bg-gray-800">
+
+        <table className="aduanas-table">
+
+          <thead>
             <tr>
-              <th className="p-2">HS Code</th>
-              <th className="p-2">Producto</th>
-              <th className="p-2">Tipo</th>
-              <th className="p-2">Descripción</th>
-              <th className="p-2">Autoridad</th>
-              <th className="p-2">Activo</th>
-              <th className="p-2">Vigencia</th>
+              <th>HS Code</th>
+              <th>Producto</th>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>Autoridad</th>
+              <th>Activo</th>
+              <th>Vigencia</th>
             </tr>
           </thead>
 
           <tbody>
             {data.map((item) => (
-              <tr
-                key={item.id}
-                className="border-t border-gray-700 hover:bg-gray-900"
-              >
-                <td className="p-2">
-                  {item.codigo_hs || "N/A"}
-                </td>
-
-                <td className="p-2">
-                  {item.producto_descripcion}
-                </td>
-
-                <td className="p-2">
-                  {item.tipo_restriccion}
-                </td>
-
-                <td className="p-2">
-                  {item.descripcion_restriccion}
-                </td>
-
-                <td className="p-2">
-                  {item.autoridad_competente}
-                </td>
-
-                <td className="p-2">
-                  {item.activo ? "Sí" : "No"}
-                </td>
-
-                <td className="p-2">
-                  {item.fecha_vigencia_desde}
-                </td>
+              <tr key={item.id}>
+                <td>{item.codigo_hs || "N/A"}</td>
+                <td>{item.producto_descripcion}</td>
+                <td>{item.tipo_restriccion}</td>
+                <td>{item.descripcion_restriccion}</td>
+                <td>{item.autoridad_competente}</td>
+                <td>{item.activo ? "Sí" : "No"}</td>
+                <td>{item.fecha_vigencia_desde}</td>
               </tr>
             ))}
           </tbody>
+
         </table>
+
       </div>
     </div>
   );

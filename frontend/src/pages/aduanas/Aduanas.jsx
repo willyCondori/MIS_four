@@ -2,20 +2,20 @@ import { Outlet, NavLink } from "react-router-dom";
 
 export default function Aduanas() {
   return (
-    <div className="p-4 text-white">
+    <div className="aduanas-container">
 
       {/* HEADER */}
-      <h1 className="text-2xl font-bold mb-4">
+      <h1 className="aduanas-title">
         Módulo Aduanas
       </h1>
 
       {/* MENÚ INTERNO */}
-      <div className="flex flex-wrap gap-4 mb-6">
+      <div className="aduanas-nav">
 
         <NavLink
           to="aranceles"
           className={({ isActive }) =>
-            isActive ? "text-cyan-300 font-bold" : "text-gray-300"
+            isActive ? "aduanas-link active" : "aduanas-link"
           }
         >
           Aranceles
@@ -24,7 +24,7 @@ export default function Aduanas() {
         <NavLink
           to="restricciones"
           className={({ isActive }) =>
-            isActive ? "text-cyan-300 font-bold" : "text-gray-300"
+            isActive ? "aduanas-link active" : "aduanas-link"
           }
         >
           Restricciones
@@ -33,7 +33,7 @@ export default function Aduanas() {
         <NavLink
           to="etiquetados"
           className={({ isActive }) =>
-            isActive ? "text-cyan-300 font-bold" : "text-gray-300"
+            isActive ? "aduanas-link active" : "aduanas-link"
           }
         >
           Etiquetados
@@ -42,7 +42,7 @@ export default function Aduanas() {
         <NavLink
           to="fitosanitarios"
           className={({ isActive }) =>
-            isActive ? "text-cyan-300 font-bold" : "text-gray-300"
+            isActive ? "aduanas-link active" : "aduanas-link"
           }
         >
           Fitosanitarios
@@ -51,7 +51,9 @@ export default function Aduanas() {
       </div>
 
       {/* CONTENIDO DINÁMICO */}
-      <Outlet />
+      <div className="aduanas-content">
+        <Outlet />
+      </div>
 
     </div>
   );
