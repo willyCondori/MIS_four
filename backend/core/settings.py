@@ -43,6 +43,15 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'corsheaders',
     'rest_framework',
+    'django_filters',  
+    'empresas',
+    'geografico',
+    'productos',
+    'distribuidores',
+    'operaciones_logisticas',
+    'base_aduanera',
+    'motor_ia',
+    'comercial',
 ]
 
 MIDDLEWARE = [
