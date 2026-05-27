@@ -1,16 +1,16 @@
 import apiClient from "./apiClient";
 
-// PEDIDOS
-export const getPedidos = () => apiClient.get("/pedidos/");
-export const getPedido = (id) => apiClient.get(`/pedidos/${id}/`);
+// =========================
+// VENTAS HISTÓRICAS
+// =========================
+export const getVentas = (page = 1) =>
+  apiClient.get(`/comercial/ventas/?page=${page}`);
 
-export const createPedido = (data) =>
-  apiClient.post("/pedidos/", data);
+export const getVenta = (id) =>
+  apiClient.get(`/comercial/ventas/${id}/`);
 
-// PIPELINE
-export const getPipeline = () =>
-  apiClient.get("/ventas/pipeline/");
-
-// CIERRE MENSUAL
-export const getCierreMensual = (mes) =>
-  apiClient.get(`/ventas/cierre/?mes=${mes}`);
+// =========================
+// REPORTE POR PAÍS
+// =========================
+export const getReporteVentasPais = () =>
+  apiClient.get("/comercial/reporte-ventas/");

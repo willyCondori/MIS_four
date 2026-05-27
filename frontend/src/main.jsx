@@ -6,6 +6,9 @@ import "./styles/layout.css";
 import "./styles/dashboard.css";
 import "./styles/modules.css";
 import "./styles/Sidebar.css";
+import "./styles/Aduanas/Aduana.css";
+import "./styles/Comercial/Comercial.css";
+import "./styles/Comercial/TablasComercial.css";
 
 import App from "./App";
 

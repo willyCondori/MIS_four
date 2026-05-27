@@ -10,7 +10,7 @@ const Fitosanitarios = () => {
     const fetchData = async () => {
       try {
         const res = await getFitosanitarios();
-        setData(res.data);
+        setData(res.data.results);
       } catch (err) {
         setError("Error al cargar fitosanitarios");
         console.error(err);
@@ -22,70 +22,45 @@ const Fitosanitarios = () => {
     fetchData();
   }, []);
 
-  if (loading)
-    return <p className="text-white">Cargando fitosanitarios...</p>;
-
-  if (error)
-    return <p className="text-red-500">{error}</p>;
+  if (loading) return <p className="text-gray-300">Cargando fitosanitarios...</p>;
+  if (error) return <p className="text-red-500">{error}</p>;
 
   return (
-    <div className="p-4 text-white">
+    <div className="aduanas-table-container">
       <h2 className="text-2xl font-bold mb-4">
         Regulaciones Fitosanitarias
       </h2>
 
       <div className="overflow-x-auto">
-        <table className="w-full border border-gray-600 text-sm">
-          <thead className="bg-gray-800">
+        <table className="aduanas-table">
+          <thead>
             <tr>
-              <th className="p-2">Tipo</th>
-              <th className="p-2">Descripción</th>
-              <th className="p-2">HS Code</th>
-              <th className="p-2">Producto</th>
-              <th className="p-2">Días trámite</th>
-              <th className="p-2">Costo USD</th>
-              <th className="p-2">Activo</th>
-              <th className="p-2">Actualización</th>
+              <th>Tipo</th>
+              <th>Descripción</th>
+              <th>HS Code</th>
+              <th>Producto</th>
+              <th>Días</th>
+              <th>Costo USD</th>
+              <th>Activo</th>
+              <th>Actualización</th>
             </tr>
           </thead>
 
           <tbody>
             {data.map((item) => (
-              <tr
-                key={item.id}
-                className="border-t border-gray-700 hover:bg-gray-900"
-              >
-                <td className="p-2">
-                  {item.tipo_regulacion}
-                </td>
-
-                <td className="p-2">
-                  {item.descripcion}
-                </td>
-
-                <td className="p-2">
-                  {item.codigo_hs || "N/A"}
-                </td>
-
-                <td className="p-2">
-                  {item.descripcion_producto || "N/A"}
-                </td>
-
-                <td className="p-2">
-                  {item.plazo_tramite_dias} días
-                </td>
-
-                <td className="p-2">
+              <tr key={item.id}>
+                <td>{item.tipo_regulacion}</td>
+                <td>{item.descripcion}</td>
+                <td>{item.codigo_hs || "N/A"}</td>
+                <td>{item.descripcion_producto || "N/A"}</td>
+                <td>{item.plazo_tramite_dias}</td>
+                <td>
                   {item.costo_estimado_usd
                     ? `$${item.costo_estimado_usd}`
                     : "N/A"}
                 </td>
-
-                <td className="p-2">
-                  {item.activo ? "Sí" : "No"}
-                </td>
-
-                <td className="p-2">
+                <td>{item.activo ? "Sí" : "No"}</td>
+                <td>
                   {item.fecha_actualizacion?.split("T")[0]}
                 </td>
               </tr>
