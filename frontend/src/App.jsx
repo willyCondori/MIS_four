@@ -33,6 +33,28 @@ import CrearPais from "./pages/geografico/CrearPais";
 import EditarPais from "./pages/geografico/EditarPais";
 import PaisesInactivos from "./pages/geografico/PaisesInactivos";
 
+import Logistica from "./pages/logistica/Logistica";
+
+// EXPORTACIONES
+import ExportacionesPage from "./pages/logistica/exportaciones/ExportacionesPage";
+import ExportacionCreate from "./pages/logistica/exportaciones/ExportacionCreate";
+import ExportacionEdit from "./pages/logistica/exportaciones/ExportacionEdit";
+
+// ITEMS
+import ItemsPage from "./pages/logistica/items/ItemsPage";
+import ItemCreate from "./pages/logistica/items/ItemCreate";
+import ItemEdit from "./pages/logistica/items/ItemEdit";
+
+// DOCUMENTOS
+import DocumentosPage from "./pages/logistica/documentos/DocumentosPage";
+import DocumentoCreate from "./pages/logistica/documentos/DocumentoCreate";
+import DocumentoEdit from "./pages/logistica/documentos/DocumentoEdit";
+
+// PRODUCTOS
+import ProductosPage from "./pages/productos/ProductosPage";
+import ProductoCreate from "./pages/productos/ProductoCreate";
+import ProductoEdit from "./pages/productos/ProductoEdit";
+
 export default function App() {
   return (
     <Routes>
@@ -77,7 +99,33 @@ export default function App() {
           <Route path="editar/:id" element={<EditarPais />} />
           <Route path="inactivos" element={<PaisesInactivos />} />
         </Route>
-                
+        
+        {/* LOGISTICA */}
+        <Route path="/logistica" element={<Logistica />}>
+
+          {/* EXPORTACIONES */}
+          <Route path="exportaciones" element={<ExportacionesPage />} />
+          <Route path="exportaciones/crear" element={<ExportacionCreate />} />
+          <Route path="exportaciones/editar/:id" element={<ExportacionEdit />} />
+
+          {/* ITEMS */}
+          <Route path="items" element={<ItemsPage />} />
+          <Route path="items/crear" element={<ItemCreate />} />
+          <Route path="items/editar/:id" element={<ItemEdit />} />
+
+          {/* DOCUMENTOS */}
+          <Route path="documentos" element={<DocumentosPage />} />
+          <Route path="documentos/crear" element={<DocumentoCreate />} />
+          <Route path="documentos/editar/:id" element={<DocumentoEdit />} />
+
+        </Route>
+              
+        {/* PRODUCTOS */}
+        <Route path="/productos">
+          <Route index element={<ProductosPage />} />
+          <Route path="crear" element={<ProductoCreate />} />
+          <Route path="editar/:id" element={<ProductoEdit />} />
+        </Route>          
       </Route>
     </Routes>
   );

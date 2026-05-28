@@ -1,0 +1,31 @@
+.prod-page {
+  padding: 20px;
+}
+
+.prod-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prod-table th,
+.prod-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.prod-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 700px;
+}
+
+.btn-create {
+  padding: 8px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}

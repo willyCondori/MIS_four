@@ -5,7 +5,7 @@ class Producto(models.Model):
     codigo_interno = models.CharField(max_length=30, unique=True)
     nombre = models.CharField(max_length=200)
     descripcion = models.TextField(blank=True, null=True)
-    codigo_hs = models.CharField(max_length=10)
+    codigo_hs = models.CharField(max_length=20)
     categoria = models.CharField(max_length=100, blank=True, null=True)
     subcategoria = models.CharField(max_length=100, blank=True, null=True)
     unidad_medida = models.CharField(max_length=20)

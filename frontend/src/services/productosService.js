@@ -10,7 +10,7 @@ export const createProducto = (data) =>
   apiClient.post("/productos/", data);
 
 export const updateProducto = (id, data) =>
-  apiClient.put(`/productos/${id}/`, data);
+  apiClient.patch(`/productos/${id}/`, data);
 
 export const deleteProducto = (id) =>
   apiClient.delete(`/productos/${id}/`);
