@@ -5,10 +5,26 @@ import Layout from "./components/layout/Layout";
 
 // ADUANAS
 import Aduanas from "./pages/aduanas/Aduanas";
-import Aranceles from "./pages/aduanas/Aranceles";
-import Restricciones from "./pages/aduanas/Restricciones";
-import Etiquetados from "./pages/aduanas/Etiquetados";
-import Fitosanitarios from "./pages/aduanas/Fitosanitarios";
+
+// ARANCELES
+import Aranceles from "./pages/aduanas/aranceles/Aranceles";
+import CrearArancel from "./pages/aduanas/aranceles/CrearArancel";
+import EditarArancel from "./pages/aduanas/aranceles/EditarArancel";
+
+// RESTRICCIONES
+import Restricciones from "./pages/aduanas/restricciones/Restricciones";
+import CrearRestricciones from "./pages/aduanas/restricciones/CrearRestricciones";
+import EditarRestricciones from "./pages/aduanas/restricciones/EditarRestricciones";
+
+// ETIQUETADOS
+import Etiquetados from "./pages/aduanas/etiquetados/Etiquetados";
+import CrearEtiquetados from "./pages/aduanas/etiquetados/CrearEtiquetados";
+import EditarEtiquetados from "./pages/aduanas/etiquetados/EditarEtiquetados";
+
+// FITOSANITARIOS
+import Fitosanitarios from "./pages/aduanas/fitosanitarios/Fitosanitarios";
+import CrearFitosanitarios from "./pages/aduanas/fitosanitarios/CrearFitosanitarios";
+import EditarFitosanitarios from "./pages/aduanas/fitosanitarios/EditarFitosanitarios";
 
 // COMERCIAL
 import Ventas from "./pages/comercial/Ventas";
@@ -59,18 +75,43 @@ export default function App() {
   return (
     <Routes>
 
-      {/*LAYOUT GLOBAL */}
+      {/* LAYOUT GLOBAL */}
       <Route element={<Layout />}>
         
         <Route path="/" element={<Dashboard />} />
         <Route path="/dashboard" element={<Dashboard />} />
 
         {/* ADUANAS */}
-        <Route path="/aduanas" element={<Aduanas />}>
-          <Route path="aranceles" element={<Aranceles />} />
-          <Route path="restricciones" element={<Restricciones />} />
-          <Route path="etiquetados" element={<Etiquetados />} />
-          <Route path="fitosanitarios" element={<Fitosanitarios />} />
+        <Route path="/aduanas">
+          <Route index element={<Aduanas />} />
+
+          {/* ARANCELES */}
+          <Route path="aranceles">
+            <Route index element={<Aranceles />} />
+            <Route path="crear" element={<CrearArancel />} />
+            <Route path="editar/:id" element={<EditarArancel />} />
+          </Route>
+
+          {/* RESTRICCIONES */}
+          <Route path="restricciones">
+            <Route index element={<Restricciones />} />
+            <Route path="crear" element={<CrearRestricciones />} />
+            <Route path="editar/:id" element={<EditarRestricciones />} />
+          </Route>
+
+          {/* ETIQUETADOS */}
+          <Route path="etiquetados">
+            <Route index element={<Etiquetados />} />
+            <Route path="crear" element={<CrearEtiquetados />} />
+            <Route path="editar/:id" element={<EditarEtiquetados />} />
+          </Route>
+
+          {/* FITOSANITARIOS */}
+          <Route path="fitosanitarios">
+            <Route index element={<Fitosanitarios />} />
+            <Route path="crear" element={<CrearFitosanitarios />} />
+            <Route path="editar/:id" element={<EditarFitosanitarios />} />
+          </Route>
         </Route>
 
         {/* COMERCIAL */}
@@ -99,33 +140,30 @@ export default function App() {
           <Route path="editar/:id" element={<EditarPais />} />
           <Route path="inactivos" element={<PaisesInactivos />} />
         </Route>
-        
+
         {/* LOGISTICA */}
         <Route path="/logistica" element={<Logistica />}>
-
-          {/* EXPORTACIONES */}
+          
           <Route path="exportaciones" element={<ExportacionesPage />} />
           <Route path="exportaciones/crear" element={<ExportacionCreate />} />
           <Route path="exportaciones/editar/:id" element={<ExportacionEdit />} />
 
-          {/* ITEMS */}
           <Route path="items" element={<ItemsPage />} />
           <Route path="items/crear" element={<ItemCreate />} />
           <Route path="items/editar/:id" element={<ItemEdit />} />
 
-          {/* DOCUMENTOS */}
           <Route path="documentos" element={<DocumentosPage />} />
           <Route path="documentos/crear" element={<DocumentoCreate />} />
           <Route path="documentos/editar/:id" element={<DocumentoEdit />} />
-
         </Route>
-              
+
         {/* PRODUCTOS */}
         <Route path="/productos">
           <Route index element={<ProductosPage />} />
           <Route path="crear" element={<ProductoCreate />} />
           <Route path="editar/:id" element={<ProductoEdit />} />
-        </Route>          
+        </Route>
+
       </Route>
     </Routes>
   );

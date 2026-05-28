@@ -6,6 +6,8 @@ import {
 } from "react-icons/fa";
 
 const modules = [
+  { title: "Dashboard", icon: <FaBars />, path: "/dashboard" },
+
   { title: "Empresas",       icon: <FaBuilding />,    path: "/empresas" },
   { title: "Distribuidores", icon: <FaUsers />,        path: "/distribuidores" },
   { title: "Productos",      icon: <FaBox />,          path: "/productos" },
@@ -31,6 +33,7 @@ export default function Sidebar({ open, setOpen }) {
           <span className="sidebar-logo-main">CRM</span>
           <span className="sidebar-logo-sub">INTELLIGENCE</span>
         </div>
+
         <button
           className="sidebar-toggle"
           onClick={() => setOpen(!open)}
@@ -47,6 +50,7 @@ export default function Sidebar({ open, setOpen }) {
       <nav className="sidebar-menu">
         {modules.map((m, i) => {
           const isActive = location.pathname === m.path;
+
           return (
             <div
               key={i}
@@ -56,7 +60,6 @@ export default function Sidebar({ open, setOpen }) {
               tabIndex={0}
               onKeyDown={(e) => e.key === "Enter" && navigate(m.path)}
             >
-              {/* Active indicator */}
               <div className="sidebar-item-indicator" />
 
               <div className="sidebar-item-icon">{m.icon}</div>
@@ -73,7 +76,7 @@ export default function Sidebar({ open, setOpen }) {
         })}
       </nav>
 
-      {/* BOTTOM TAG */}
+      {/* BOTTOM */}
       {open && (
         <div className="sidebar-bottom">
           <span className="sidebar-bottom-text">PHUSION PROJECTS</span>
