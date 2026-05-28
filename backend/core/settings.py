@@ -50,7 +50,6 @@ INSTALLED_APPS = [
     'distribuidores',
     'operaciones_logisticas',
     'base_aduanera',
-    'motor_ia',
     'comercial',
 ]
 

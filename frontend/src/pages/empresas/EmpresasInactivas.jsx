@@ -6,22 +6,14 @@ import {
 } from "../../services/empresasService";
 
 const EmpresasInactivas = () => {
-
   const [empresas, setEmpresas] = useState([]);
 
   const cargarEmpresas = () => {
-
     getEmpresasInactivas()
       .then((res) => {
-
         const data = res.data;
-
         const lista = data?.results ?? data ?? [];
-
-        setEmpresas(
-          Array.isArray(lista) ? lista : []
-        );
-
+        setEmpresas(Array.isArray(lista) ? lista : []);
       })
       .catch((err) => {
         console.error(err);
@@ -34,13 +26,9 @@ const EmpresasInactivas = () => {
   }, []);
 
   const handleRestaurar = async (id) => {
-
     try {
-
       await restaurarEmpresa(id);
-
       cargarEmpresas();
-
     } catch (error) {
       console.error(error);
       alert("Error restaurando");
@@ -48,51 +36,72 @@ const EmpresasInactivas = () => {
   };
 
   return (
-    <div>
+    <div className="aduanas-table-card">
 
-      <h2 className="subtitulo">
-        Empresas Inactivas
-      </h2>
+      {/* HEADER */}
+      <div className="aduanas-table-top">
+        <div>
+          <p className="table-mini-label">GESTIÓN</p>
+          <h2 className="table-title">Empresas Inactivas</h2>
+        </div>
+      </div>
 
-      <div className="grid-empresas">
+      {/* TABLE */}
+      <div className="aduanas-table-container">
+        <table className="aduanas-table">
 
-        {empresas.map((e) => (
+          <thead>
+            <tr>
+              <th>Empresa</th>
+              <th>RUC / NIT</th>
+              <th>Email</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
 
-          <div
-            key={e.id}
-            className="card-empresa"
-          >
+          <tbody>
+            {empresas.map((e) => (
+              <tr key={e.id}>
 
-            <h3>{e.razon_social}</h3>
+                <td className="desc-cell">
+                  {e.razon_social}
+                </td>
 
-            <p>
-              <b>RUC/NIT:</b> {e.ruc_nit}
-            </p>
+                <td>
+                  {e.ruc_nit}
+                </td>
 
-            <p>
-              <b>Email:</b> {e.email}
-            </p>
+                <td>
+                  {e.email}
+                </td>
 
-            <p className="inactivo">
-              Inactiva
-            </p>
+                <td>
+                  <span className="status-badge inactive">
+                    Inactiva
+                  </span>
+                </td>
 
-            <div className="acciones">
+                {/* ACCIÓN */}
+                <td>
+                  <div className="table-actions">
 
-              <button
-                className="btn-restaurar"
-                onClick={() =>
-                  handleRestaurar(e.id)
-                }
-              >
-                Restaurar
-              </button>
+                    <button
+                      className="table-btn"
+                      onClick={() => handleRestaurar(e.id)}
+                      title="Restaurar empresa"
+                    >
+                      ♻️
+                    </button>
 
-            </div>
+                  </div>
+                </td>
 
-          </div>
-        ))}
+              </tr>
+            ))}
+          </tbody>
 
+        </table>
       </div>
     </div>
   );

@@ -1,110 +1,100 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { getAgentes } from "../../services/distribuidoresService";
 
-import {
-  getEmpresas,
-  deleteEmpresa,
-} from "../../services/empresasService";
-
-const ListaEmpresas = () => {
-
-  const [empresas, setEmpresas] = useState([]);
-
-  const navigate = useNavigate();
-
-  const cargarEmpresas = () => {
-    getEmpresas()
-      .then((res) => {
-        const data = res.data;
-        const lista = data?.results ?? data ?? [];
-
-        setEmpresas(Array.isArray(lista) ? lista : []);
-      })
-      .catch((err) => {
-        console.error(err);
-        setEmpresas([]);
-      });
-  };
+const Agentes = () => {
+  const [agentes, setAgentes] = useState([]);
 
   useEffect(() => {
-    cargarEmpresas();
+    getAgentes()
+      .then((res) => {
+        const data = res.data;
+        const lista = Array.isArray(data) ? data : data?.results ?? [];
+        setAgentes(lista);
+      })
+      .catch((err) => {
+        console.error("Error agentes:", err);
+        setAgentes([]);
+      });
   }, []);
 
-  const handleDelete = async (id) => {
-
-    const confirmacion = window.confirm(
-      "¿Eliminar empresa?"
-    );
-
-    if (!confirmacion) return;
-
-    try {
-
-      await deleteEmpresa(id);
-
-      cargarEmpresas();
-
-    } catch (error) {
-      console.error(error);
-      alert("Error eliminando");
-    }
-  };
-
   return (
-    <div>
+    <div className="aduanas-table-card">
 
-      <h2 className="subtitulo">
-        Empresas Registradas
-      </h2>
+      {/* HEADER */}
+      <div className="aduanas-table-top">
+        <div>
+          <p className="table-mini-label">DISTRIBUIDORES</p>
+          <h2 className="table-title">Agentes</h2>
+        </div>
+      </div>
 
-      <div className="grid-empresas">
+      {/* TABLE */}
+      <div className="aduanas-table-container">
+        <table className="aduanas-table">
 
-        {empresas.map((e) => (
+          <thead>
+            <tr>
+              <th>Agente</th>
+              <th>Razón Social</th>
+              <th>Ciudad</th>
+              <th>Canal</th>
+              <th>Contacto</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
 
-          <div key={e.id} className="card-empresa">
+          <tbody>
+            {agentes.map((a) => (
+              <tr key={a.id}>
 
-            <h3>{e.razon_social}</h3>
+                <td className="desc-cell">
+                  {a.nombre_comercial}
+                </td>
 
-            <p>
-              <b>RUC/NIT:</b> {e.ruc_nit}
-            </p>
+                <td>
+                  {a.razon_social}
+                </td>
 
-            <p>
-              <b>País:</b> {e.pais_origen}
-            </p>
+                <td>
+                  {a.ciudad}
+                </td>
 
-            <p>
-              <b>Email:</b> {e.email}
-            </p>
+                <td>
+                  {a.canal}
+                </td>
 
-            <div className="acciones">
+                <td>
+                  {a.contacto_nombre}
+                </td>
 
-              <button
-                className="btn-editar"
-                onClick={() =>
-                  navigate(`/empresas/editar/${e.id}`)
-                }
-              >
-                Editar
-              </button>
+                <td>
+                  {a.contacto_email}
+                </td>
 
-              <button
-                className="btn-eliminar"
-                onClick={() =>
-                  handleDelete(e.id)
-                }
-              >
-                Eliminar
-              </button>
+                <td>
+                  {a.contacto_telefono}
+                </td>
 
-            </div>
+                <td>
+                  <span
+                    className={`status-badge ${
+                      a.activo ? "active" : "inactive"
+                    }`}
+                  >
+                    {a.activo ? "Activo" : "Inactivo"}
+                  </span>
+                </td>
 
-          </div>
-        ))}
+              </tr>
+            ))}
+          </tbody>
 
+        </table>
       </div>
     </div>
   );
 };
 
-export default ListaEmpresas;
+export default Agentes;

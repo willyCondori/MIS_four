@@ -8,11 +8,7 @@ const Agentes = () => {
     getAgentes()
       .then((res) => {
         const data = res.data;
-
-        const lista = Array.isArray(data)
-          ? data
-          : data?.results ?? [];
-
+        const lista = Array.isArray(data) ? data : data?.results ?? [];
         setAgentes(lista);
       })
       .catch((err) => {
@@ -22,29 +18,80 @@ const Agentes = () => {
   }, []);
 
   return (
-    <div className="pagina-distribuidores">
-      <h2 className="titulo">Agentes</h2>
+    <div className="aduanas-table-card">
 
-      <div className="grid-agentes">
-        {agentes.map((a) => (
-          <div key={a.id} className="card-agente">
-            <h3>{a.nombre_comercial}</h3>
+      {/* HEADER */}
+      <div className="aduanas-table-top">
+        <div>
+          <p className="table-mini-label">DISTRIBUIDORES</p>
+          <h2 className="table-title">Agentes</h2>
+        </div>
+      </div>
 
-            <p><b>Razón Social:</b> {a.razon_social}</p>
-            <p><b>Ciudad:</b> {a.ciudad}</p>
-            <p><b>Canal:</b> {a.canal}</p>
+      {/* TABLE */}
+      <div className="aduanas-table-container">
+        <table className="aduanas-table">
 
-            <hr />
+          <thead>
+            <tr>
+              <th>Agente</th>
+              <th>Razón Social</th>
+              <th>Ciudad</th>
+              <th>Canal</th>
+              <th>Contacto</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
 
-            <p><b>Contacto:</b> {a.contacto_nombre}</p>
-            <p><b>Email:</b> {a.contacto_email}</p>
-            <p><b>Tel:</b> {a.contacto_telefono}</p>
+          <tbody>
+            {agentes.map((a) => (
+              <tr key={a.id}>
 
-            <p className={a.activo ? "activo" : "inactivo"}>
-              {a.activo ? "Activo" : "Inactivo"}
-            </p>
-          </div>
-        ))}
+                <td className="desc-cell">
+                  {a.nombre_comercial}
+                </td>
+
+                <td>
+                  {a.razon_social}
+                </td>
+
+                <td>
+                  {a.ciudad}
+                </td>
+
+                <td>
+                  {a.canal}
+                </td>
+
+                <td>
+                  {a.contacto_nombre}
+                </td>
+
+                <td>
+                  {a.contacto_email}
+                </td>
+
+                <td>
+                  {a.contacto_telefono}
+                </td>
+
+                <td>
+                  <span
+                    className={`status-badge ${
+                      a.activo ? "active" : "inactive"
+                    }`}
+                  >
+                    {a.activo ? "Activo" : "Inactivo"}
+                  </span>
+                </td>
+
+              </tr>
+            ))}
+          </tbody>
+
+        </table>
       </div>
     </div>
   );

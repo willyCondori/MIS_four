@@ -2,35 +2,41 @@ import { Outlet, NavLink } from "react-router-dom";
 
 export default function Comercial() {
   return (
-    <div className="comercial-container">
+    <div className="aduanas-wrapper">
 
-      <h1 className="comercial-title">
-        Módulo Comercial
-      </h1>
+      {/* HEADER */}
+      <div className="aduanas-table-top">
+        <div>
+          <p className="table-mini-label">MÓDULO</p>
+          <h1 className="table-title">Comercial</h1>
+        </div>
+      </div>
 
-      <div className="comercial-nav">
+      {/* PANELS */}
+      <div className="aduanas-panels">
 
-        <NavLink
-          to="ventas"
-          className={({ isActive }) =>
-            isActive ? "comercial-link active" : "comercial-link"
-          }
-        >
-          Ventas
-        </NavLink>
+        <div className="aduanas-panel">
+          <h3>Ventas</h3>
+          <p>Gestión de ventas, seguimiento y control comercial.</p>
 
-        <NavLink
-          to="reporte-pais"
-          className={({ isActive }) =>
-            isActive ? "comercial-link active" : "comercial-link"
-          }
-        >
-          Reporte por País
-        </NavLink>
+          <NavLink to="ventas" className="panel-btn">
+            Entrar
+          </NavLink>
+        </div>
+
+        <div className="aduanas-panel">
+          <h3>Reporte por País</h3>
+          <p>Analiza el rendimiento comercial por país.</p>
+
+          <NavLink to="reporte-pais" className="panel-btn">
+            Entrar
+          </NavLink>
+        </div>
 
       </div>
 
-      <div className="comercial-content">
+      {/* CONTENIDO DINÁMICO */}
+      <div className="aduanas-content">
         <Outlet />
       </div>
 
