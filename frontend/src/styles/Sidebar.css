@@ -1,37 +1,36 @@
+/* ===== LAYOUT ===== */
+.layout-container {
+  display: flex;
+  min-height: 100vh;
+}
+
 /* ===== SIDEBAR ===== */
 .sidebar {
   position: fixed;
   top: 0;
   left: 0;
-
   height: 100vh;
   width: 260px;
-
-  background: linear-gradient(180deg, #020617, #0f172a);
-  border-right: 1px solid rgba(255,255,255,0.06);
-
-  display: flex;
-  flex-direction: column;
-
-  transition: all 0.3s ease;
-
+  background: #0f172a;
   z-index: 1000;
+  transition: width 0.3s ease;
+  overflow: hidden;
 }
 
-/* COLAPSADO */
 .sidebar.collapsed {
-  width: 80px;
+  width: 110px;
 }
 
 /* ===== MAIN CONTENT ===== */
 .main-content {
   margin-left: 260px;
   padding: 20px;
-  transition: 0.3s ease;
+  flex: 1;
+  transition: margin-left 0.3s ease;
 }
 
-.main-content.full {
-  margin-left: 80px;
+.main-content.collapsed {
+  margin-left: 100px;
 }
 
 /* ===== TOP ===== */
@@ -40,12 +39,15 @@
   align-items: center;
   justify-content: space-between;
   padding: 18px;
+  min-height: 60px;
 }
 
 .logo {
   color: #38bdf8;
   font-size: 18px;
   font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .toggle-btn {
@@ -54,6 +56,7 @@
   color: white;
   font-size: 20px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* ===== MENU ===== */
@@ -68,22 +71,23 @@
   display: flex;
   align-items: center;
   gap: 12px;
-
   padding: 12px;
   border-radius: 12px;
-
   color: #e2e8f0;
   cursor: pointer;
-  transition: 0.2s;
+  transition: background 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
 }
 
 .item:hover {
-  background: rgba(56,189,248,0.12);
+  background: rgba(56, 189, 248, 0.12);
 }
 
 .item.active {
-  background: rgba(56,189,248,0.18);
+  background: rgba(56, 189, 248, 0.18);
   border-left: 3px solid #38bdf8;
+  border-radius: 0 12px 12px 0;
 }
 
 .icon {
@@ -92,6 +96,7 @@
   min-width: 30px;
   display: flex;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .text {
@@ -99,35 +104,27 @@
   color: white;
 }
 
-/* ===== MOBILE ===== */
-.mobile-toggle {
+/* ===== OVERLAY (deshabilitado) ===== */
+.sidebar-overlay {
   display: none;
 }
 
-/* SOLO MOBILE */
+/* ===== RESPONSIVE MOBILE ===== */
 @media (max-width: 768px) {
-
   .sidebar {
-    transform: translateX(-100%);
-    width: 260px !important;
+    width: 70px;
   }
 
   .sidebar.open {
-    transform: translateX(0);
+    width: 260px;
   }
 
-  .main-content {
-    margin-left: 0 !important;
+  .sidebar.collapsed {
+    width: 100px;
   }
 
-  .mobile-toggle {
-    display: block;
-    background: #38bdf8;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    color: black;
-    font-size: 18px;
-    margin-bottom: 15px;
+  .main-content,
+  .main-content.collapsed {
+    margin-left: 100px;
   }
 }

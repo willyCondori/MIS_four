@@ -1,22 +1,29 @@
-// src/services/empresasService.js
 import apiClient from "./apiClient";
 
-export const getEmpresas = () => {
-  return apiClient.get("/empresas/");
-};
+// ACTIVAS
+export const getEmpresas = () =>
+  apiClient.get("/empresas/?activo=true");
 
-export const getEmpresa = (id) => {
-  return apiClient.get(`/empresas/${id}/`);
-};
+// INACTIVAS
+export const getEmpresasInactivas = () =>
+  apiClient.get("/empresas/?activo=false");
 
-export const createEmpresa = (data) => {
-  return apiClient.post("/empresas/", data);
-};
+// OBTENER
+export const getEmpresa = (id) =>
+  apiClient.get(`/empresas/${id}/`);
 
-export const updateEmpresa = (id, data) => {
-  return apiClient.put(`/empresas/${id}/`, data);
-};
+// CREAR
+export const createEmpresa = (data) =>
+  apiClient.post("/empresas/", data);
 
-export const deleteEmpresa = (id) => {
-  return apiClient.delete(`/empresas/${id}/`);
-};
+// EDITAR
+export const updateEmpresa = (id, data) =>
+  apiClient.put(`/empresas/${id}/`, data);
+
+// BORRADO LÓGICO
+export const deleteEmpresa = (id) =>
+  apiClient.delete(`/empresas/${id}/`);
+
+// RESTAURAR
+export const restaurarEmpresa = (id) =>
+  apiClient.patch(`/empresas/${id}/restaurar/`);

@@ -10,6 +10,8 @@ import "./styles/Aduanas/Aduana.css";
 import "./styles/Comercial/Comercial.css";
 import "./styles/Comercial/TablasComercial.css";
 import "./styles/Distribuidores/Distribuidores.css";
+import "./styles/Empresas/Empresas.css";
+import "./styles/Geografico/Geografico.css";
 
 import App from "./App";
 
