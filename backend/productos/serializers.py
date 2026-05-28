@@ -16,7 +16,7 @@ class ProductoSerializer(serializers.ModelSerializer):
         cleaned_value = value.strip()
         if not cleaned_value.isdigit():
             raise serializers.ValidationError("El código HS debe contener únicamente caracteres numéricos.")
-        if len(cleaned_value) < 4 or len(cleaned_value) > 10:
+        if len(cleaned_value) < 4 or len(cleaned_value) > 20:
             raise serializers.ValidationError("El código HS suele tener entre 4 y 10 dígitos arancelarios.")
         return cleaned_value
 

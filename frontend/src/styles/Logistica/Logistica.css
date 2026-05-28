@@ -1,0 +1,90 @@
+.logistica-home {
+  padding: 20px;
+}
+
+.menu-grid {
+  display: flex;
+  gap: 20px;
+}
+
+.menu-grid a {
+  padding: 10px;
+  background: #eee;
+  border-radius: 8px;
+  text-decoration: none;
+}
+.doc-page {
+  padding: 20px;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.doc-table th,
+.doc-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.doc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 500px;
+}
+.exp-page {
+  padding: 20px;
+}
+
+.exp-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.exp-table th,
+.exp-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.exp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+}
+.item-page {
+  padding: 20px;
+}
+
+.item-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.item-table th,
+.item-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 600px;
+}
+.btn-create {
+  padding: 8px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-create:hover {
+  background: #1d4ed8;
+}

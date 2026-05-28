@@ -1,29 +1,21 @@
 import { useNavigate, useLocation } from "react-router-dom";
 import {
-  FaBars,
-  FaBuilding,
-  FaTruck,
-  FaBox,
-  FaMapMarkedAlt,
-  FaChartLine,
-  FaGlobe,
-  FaFileExport,
-  FaRobot,
-  FaFileInvoice,
-  FaUsers,
+  FaBars, FaBuilding, FaTruck, FaBox, FaMapMarkedAlt,
+  FaChartLine, FaGlobe, FaFileExport, FaRobot,
+  FaFileInvoice, FaUsers,
 } from "react-icons/fa";
 
 const modules = [
-  { title: "Empresas", icon: <FaBuilding />, path: "/empresas" },
-  { title: "Distribuidores", icon: <FaUsers />, path: "/distribuidores" },
-  { title: "Productos", icon: <FaBox />, path: "/productos" },
-  { title: "Logística", icon: <FaTruck />, path: "/logistica" },
-  { title: "Geográfico", icon: <FaMapMarkedAlt />, path: "/geografico" },
-  { title: "Comercial", icon: <FaChartLine />, path: "/comercial" },
-  { title: "Aduanas", icon: <FaFileInvoice />, path: "/aduanas" },
-  { title: "Motor IA", icon: <FaRobot />, path: "/motor-ia" },
-  { title: "Reportes", icon: <FaFileExport />, path: "/reportes" },
-  { title: "Mapa Global", icon: <FaGlobe />, path: "/geografico/mapa" },
+  { title: "Empresas",       icon: <FaBuilding />,    path: "/empresas" },
+  { title: "Distribuidores", icon: <FaUsers />,        path: "/distribuidores" },
+  { title: "Productos",      icon: <FaBox />,          path: "/productos" },
+  { title: "Logística",      icon: <FaTruck />,        path: "/logistica" },
+  { title: "Geográfico",     icon: <FaMapMarkedAlt />, path: "/geografico" },
+  { title: "Comercial",      icon: <FaChartLine />,    path: "/comercial" },
+  { title: "Aduanas",        icon: <FaFileInvoice />,  path: "/aduanas" },
+  { title: "Motor IA",       icon: <FaRobot />,        path: "/motor-ia" },
+  { title: "Reportes",       icon: <FaFileExport />,   path: "/reportes" },
+  { title: "Mapa Global",    icon: <FaGlobe />,        path: "/geografico/mapa" },
 ];
 
 export default function Sidebar({ open, setOpen }) {
@@ -35,31 +27,60 @@ export default function Sidebar({ open, setOpen }) {
 
       {/* TOP */}
       <div className="sidebar-top">
-        {open && <div className="logo">CRM Inteligente</div>}
-
+        <div className={`sidebar-logo ${open ? "visible" : "hidden"}`}>
+          <span className="sidebar-logo-main">CRM</span>
+          <span className="sidebar-logo-sub">INTELLIGENCE</span>
+        </div>
         <button
-          className="toggle-btn"
+          className="sidebar-toggle"
           onClick={() => setOpen(!open)}
+          aria-label="Toggle sidebar"
         >
           <FaBars />
         </button>
       </div>
 
+      {/* DIVIDER */}
+      <div className="sidebar-divider" />
+
       {/* MENU */}
-      <div className="menu">
-        {modules.map((m, i) => (
-          <div
-            key={i}
-            className={`item ${
-              location.pathname === m.path ? "active" : ""
-            }`}
-            onClick={() => navigate(m.path)}
-          >
-            <div className="icon">{m.icon}</div>
-            {open && <span className="text">{m.title}</span>}
-          </div>
-        ))}
-      </div>
+      <nav className="sidebar-menu">
+        {modules.map((m, i) => {
+          const isActive = location.pathname === m.path;
+          return (
+            <div
+              key={i}
+              className={`sidebar-item ${isActive ? "active" : ""}`}
+              onClick={() => navigate(m.path)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && navigate(m.path)}
+            >
+              {/* Active indicator */}
+              <div className="sidebar-item-indicator" />
+
+              <div className="sidebar-item-icon">{m.icon}</div>
+
+              {open && (
+                <span className="sidebar-item-text">{m.title}</span>
+              )}
+
+              {open && isActive && (
+                <div className="sidebar-item-dot" />
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
+      {/* BOTTOM TAG */}
+      {open && (
+        <div className="sidebar-bottom">
+          <span className="sidebar-bottom-text">PHUSION PROJECTS</span>
+          <div className="sidebar-bottom-line" />
+        </div>
+      )}
+
     </div>
   );
 }

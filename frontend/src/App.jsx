@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 
 import Dashboard from "./pages/Dashboard";
+import Layout from "./components/layout/Layout";
 
 // ADUANAS
 import Aduanas from "./pages/aduanas/Aduanas";
@@ -14,27 +15,118 @@ import Ventas from "./pages/comercial/Ventas";
 import ReporteVentasPais from "./pages/comercial/ReporteVentasPais";
 import Comercial from "./pages/comercial/Comercial";
 
+// DISTRIBUIDORES
+import Distribuidor from "./pages/distribuidores/Distribuidor";
+import Agentes from "./pages/distribuidores/Agentes";
+
+// EMPRESAS
+import Empresas from "./pages/empresas/Empresa";
+import ListaEmpresas from "./pages/empresas/ListaEmpresas";
+import CrearEmpresa from "./pages/empresas/CrearEmpresa";
+import EditarEmpresa from "./pages/empresas/EditarEmpresa";
+import EmpresasInactivas from "./pages/empresas/EmpresasInactivas";
+
+// GEOGRAFICO
+import Geografico from "./pages/geografico/Geografico";
+import ListaPaises from "./pages/geografico/ListaPaises";
+import CrearPais from "./pages/geografico/CrearPais";
+import EditarPais from "./pages/geografico/EditarPais";
+import PaisesInactivos from "./pages/geografico/PaisesInactivos";
+
+import Logistica from "./pages/logistica/Logistica";
+
+// EXPORTACIONES
+import ExportacionesPage from "./pages/logistica/exportaciones/ExportacionesPage";
+import ExportacionCreate from "./pages/logistica/exportaciones/ExportacionCreate";
+import ExportacionEdit from "./pages/logistica/exportaciones/ExportacionEdit";
+
+// ITEMS
+import ItemsPage from "./pages/logistica/items/ItemsPage";
+import ItemCreate from "./pages/logistica/items/ItemCreate";
+import ItemEdit from "./pages/logistica/items/ItemEdit";
+
+// DOCUMENTOS
+import DocumentosPage from "./pages/logistica/documentos/DocumentosPage";
+import DocumentoCreate from "./pages/logistica/documentos/DocumentoCreate";
+import DocumentoEdit from "./pages/logistica/documentos/DocumentoEdit";
+
+// PRODUCTOS
+import ProductosPage from "./pages/productos/ProductosPage";
+import ProductoCreate from "./pages/productos/ProductoCreate";
+import ProductoEdit from "./pages/productos/ProductoEdit";
+
 export default function App() {
   return (
     <Routes>
 
-      <Route path="/" element={<Dashboard />} />
-      <Route path="/dashboard" element={<Dashboard />} />
+      {/*LAYOUT GLOBAL */}
+      <Route element={<Layout />}>
+        
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/dashboard" element={<Dashboard />} />
 
-      {/* ADUANAS */}
-      <Route path="/aduanas" element={<Aduanas />}>
-        <Route path="aranceles" element={<Aranceles />} />
-        <Route path="restricciones" element={<Restricciones />} />
-        <Route path="etiquetados" element={<Etiquetados />} />
-        <Route path="fitosanitarios" element={<Fitosanitarios />} />
+        {/* ADUANAS */}
+        <Route path="/aduanas" element={<Aduanas />}>
+          <Route path="aranceles" element={<Aranceles />} />
+          <Route path="restricciones" element={<Restricciones />} />
+          <Route path="etiquetados" element={<Etiquetados />} />
+          <Route path="fitosanitarios" element={<Fitosanitarios />} />
+        </Route>
+
+        {/* COMERCIAL */}
+        <Route path="/comercial" element={<Comercial />}>
+          <Route path="ventas" element={<Ventas />} />
+          <Route path="reporte-pais" element={<ReporteVentasPais />} />
+        </Route>
+
+        {/* DISTRIBUIDORES */}
+        <Route path="/distribuidores" element={<Distribuidor />}>
+          <Route path="agentes" element={<Agentes />} />
+        </Route>
+
+        {/* EMPRESAS */}
+        <Route path="/empresas" element={<Empresas />}>
+          <Route path="lista" element={<ListaEmpresas />} />
+          <Route path="crear" element={<CrearEmpresa />} />
+          <Route path="editar/:id" element={<EditarEmpresa />} />
+          <Route path="inactivas" element={<EmpresasInactivas />} />
+        </Route>
+
+        {/* GEOGRAFICO */}
+        <Route path="/geografico" element={<Geografico />}>
+          <Route path="lista" element={<ListaPaises />} />
+          <Route path="crear" element={<CrearPais />} />
+          <Route path="editar/:id" element={<EditarPais />} />
+          <Route path="inactivos" element={<PaisesInactivos />} />
+        </Route>
+        
+        {/* LOGISTICA */}
+        <Route path="/logistica" element={<Logistica />}>
+
+          {/* EXPORTACIONES */}
+          <Route path="exportaciones" element={<ExportacionesPage />} />
+          <Route path="exportaciones/crear" element={<ExportacionCreate />} />
+          <Route path="exportaciones/editar/:id" element={<ExportacionEdit />} />
+
+          {/* ITEMS */}
+          <Route path="items" element={<ItemsPage />} />
+          <Route path="items/crear" element={<ItemCreate />} />
+          <Route path="items/editar/:id" element={<ItemEdit />} />
+
+          {/* DOCUMENTOS */}
+          <Route path="documentos" element={<DocumentosPage />} />
+          <Route path="documentos/crear" element={<DocumentoCreate />} />
+          <Route path="documentos/editar/:id" element={<DocumentoEdit />} />
+
+        </Route>
+              
+        {/* PRODUCTOS */}
+        <Route path="/productos">
+          <Route index element={<ProductosPage />} />
+          <Route path="crear" element={<ProductoCreate />} />
+          <Route path="editar/:id" element={<ProductoEdit />} />
+        </Route>          
       </Route>
-
-      {/* COMERCIAL */}
-      <Route path="/comercial" element={<Comercial />}>
-        <Route path="ventas" element={<Ventas />} />
-        <Route path="reporte-pais" element={<ReporteVentasPais />} />
-      </Route>
-
     </Routes>
   );
 }

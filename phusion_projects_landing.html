@@ -1,0 +1,140 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600&display=swap');
+  .ph-wrap{background:#000;color:#fff;font-family:'Barlow',sans-serif;min-height:600px;overflow:hidden}
+  .ph-nav{display:flex;align-items:center;justify-content:space-between;padding:18px 40px;border-bottom:1px solid #111}
+  .ph-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;letter-spacing:-1px;color:#00AEEF}
+  .ph-logo span{color:#fff;font-size:11px;display:block;letter-spacing:4px;font-weight:400;margin-top:-4px}
+  .ph-nav-links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+  .ph-nav-links li a{color:#aaa;text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+  .ph-nav-links li a:hover{color:#00AEEF}
+  .ph-btn{background:#00AEEF;color:#000;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;border:none;border-radius:30px;cursor:pointer}
+  .ph-hero{padding:80px 40px 60px;position:relative;overflow:hidden}
+  .ph-hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:700;color:#00AEEF;font-style:italic;margin:0 0 -8px}
+  .ph-hero-h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(72px,12vw,120px);font-weight:900;line-height:.9;text-transform:uppercase;margin:0;letter-spacing:-2px}
+  .ph-hero-p{color:#888;font-size:15px;max-width:460px;margin:24px 0 36px;line-height:1.7}
+  .ph-hero-cta{display:flex;gap:16px;align-items:center}
+  .ph-btn-outline{background:transparent;color:#fff;border:1px solid #333;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 22px;border-radius:30px;cursor:pointer;transition:border-color .2s}
+  .ph-btn-outline:hover{border-color:#00AEEF;color:#00AEEF}
+  .ph-accent-line{width:60px;height:3px;background:#00AEEF;margin:32px 0}
+  .ph-brands{background:#0a0a0a;border-top:1px solid #111;border-bottom:1px solid #111;padding:28px 40px;display:flex;gap:0;overflow:hidden;position:relative}
+  .ph-brands-track{display:flex;gap:48px;align-items:center;animation:scroll 18s linear infinite}
+  .ph-brand-item{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;text-transform:uppercase;white-space:nowrap;color:#fff;letter-spacing:1px;opacity:.7}
+  .ph-brand-item span{color:#00AEEF}
+  @keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  .ph-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#111;border-top:1px solid #111}
+  .ph-stat{background:#000;padding:40px;text-align:center}
+  .ph-stat-n{font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:900;color:#00AEEF;line-height:1}
+  .ph-stat-l{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#555;margin-top:6px}
+  .ph-section{padding:80px 40px}
+  .ph-section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#00AEEF;margin-bottom:12px}
+  .ph-section-h2{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:900;text-transform:uppercase;line-height:1;margin:0 0 20px}
+  .ph-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#111;margin-top:40px}
+  .ph-card{background:#000;padding:32px;transition:background .2s}
+  .ph-card:hover{background:#0a0a0a}
+  .ph-card-icon{width:40px;height:40px;background:#00AEEF;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:18px;color:#000}
+  .ph-card-h{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;margin:0 0 10px;color:#fff}
+  .ph-card-p{font-size:13px;color:#555;line-height:1.6;margin:0}
+  .ph-footer{background:#000;border-top:1px solid #111;padding:32px 40px;display:flex;justify-content:space-between;align-items:center}
+  .ph-footer-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;color:#00AEEF}
+  .ph-footer-copy{font-size:12px;color:#333;letter-spacing:1px}
+  .ph-ticker-divider{color:#00AEEF;font-size:16px;line-height:1}
+</style>
+<div class="ph-wrap">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Phusion Projects — fabricante de bebidas alcohólicas con marcas como Four Loko</h2>
+
+  <nav class="ph-nav">
+    <div>
+      <div class="ph-logo">PHUSION<span>PROJECTS</span></div>
+    </div>
+    <ul class="ph-nav-links">
+      <li><a href="#">Inicio</a></li>
+      <li><a href="#">Marcas</a></li>
+      <li><a href="#">Equipo</a></li>
+      <li><a href="#">Distribución</a></li>
+      <li><a href="#">Contacto</a></li>
+    </ul>
+    <button class="ph-btn">Log-In</button>
+  </nav>
+
+  <section class="ph-hero">
+    <p class="ph-hero-sub">We are</p>
+    <h1 class="ph-hero-h1">PHUSION<br>PROJECTS</h1>
+    <div class="ph-accent-line"></div>
+    <p class="ph-hero-p">Creamos bebidas que definen culturas. Desde Four Loko hasta Mamitas, nuestras marcas conectan con millones en todo el mundo.</p>
+    <div class="ph-hero-cta">
+      <button class="ph-btn">Ver marcas</button>
+      <button class="ph-btn-outline">Distribución</button>
+    </div>
+  </section>
+
+  <div class="ph-brands">
+    <div class="ph-brands-track">
+      <span class="ph-brand-item"><span>Four</span> Loko</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Four Pregame</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Mamitas</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Basic Vodka</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Básico <span>Tequila</span></span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Earthquake</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item"><span>Four</span> Loko</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Four Pregame</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Mamitas</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Basic Vodka</span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Básico <span>Tequila</span></span>
+      <span class="ph-ticker-divider">✦</span>
+      <span class="ph-brand-item">Earthquake</span>
+    </div>
+  </div>
+
+  <div class="ph-stats">
+    <div class="ph-stat">
+      <div class="ph-stat-n">6+</div>
+      <div class="ph-stat-l">Marcas Icónicas</div>
+    </div>
+    <div class="ph-stat">
+      <div class="ph-stat-n">50+</div>
+      <div class="ph-stat-l">Estados distribuidos</div>
+    </div>
+    <div class="ph-stat">
+      <div class="ph-stat-n">20M+</div>
+      <div class="ph-stat-l">Consumidores</div>
+    </div>
+  </div>
+
+  <section class="ph-section">
+    <p class="ph-section-label">Por qué nosotros</p>
+    <h2 class="ph-section-h2">BOLD BY<br>DESIGN</h2>
+    <div class="ph-cards">
+      <div class="ph-card">
+        <div class="ph-card-icon" aria-hidden="true"><i class="ti ti-bolt" style="font-size:18px"></i></div>
+        <h3 class="ph-card-h">Innovación</h3>
+        <p class="ph-card-p">Siempre adelante del mercado con sabores, formatos y categorías que nadie más se atreve a crear.</p>
+      </div>
+      <div class="ph-card">
+        <div class="ph-card-icon" aria-hidden="true"><i class="ti ti-world" style="font-size:18px"></i></div>
+        <h3 class="ph-card-h">Distribución</h3>
+        <p class="ph-card-p">Red nacional de distribuidores que lleva nuestras marcas a cada rincón del país con velocidad y eficiencia.</p>
+      </div>
+      <div class="ph-card">
+        <div class="ph-card-icon" aria-hidden="true"><i class="ti ti-star" style="font-size:18px"></i></div>
+        <h3 class="ph-card-h">Cultura</h3>
+        <p class="ph-card-p">Nuestras marcas no solo se beben — se viven. Conectamos con comunidades reales a través de experiencias auténticas.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ph-footer">
+    <div class="ph-footer-logo">PHUSION PROJECTS</div>
+    <div class="ph-footer-copy">© 2026 Phusion Projects LLC. All rights reserved.</div>
+  </footer>
+</div>
