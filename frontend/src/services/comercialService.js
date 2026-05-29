@@ -24,3 +24,6 @@ export const createCampania = (data) =>
 // =========================
 export const getReporteVentasPais = () =>
   apiClient.get("/comercial/reporte-ventas/");
+
+export const getOportunidades = () =>
+  apiClient.get("/crm/oportunidades/");

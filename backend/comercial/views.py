@@ -36,17 +36,15 @@ class VentaHistoricaViewSet(viewsets.ModelViewSet):
 # =========================
 
 def reporte_ventas_por_pais(request):
-
     paises = PaisDestino.objects.annotate(
         total_vendido=Coalesce(
             Sum('distribuidores__ventas__total_venta_usd'),
             Value(0),
             output_field=FloatField()
         )
-    ).values('id', 'nombre', 'total_vendido')
+    ).filter(total_vendido__gt=0).values('id', 'nombre', 'total_vendido').order_by('-total_vendido') # Opcional: ordena de mayor a menor ventas
 
     return JsonResponse(list(paises), safe=False)
-
 
 @api_view(["GET"])
 def listar_campanias(request):

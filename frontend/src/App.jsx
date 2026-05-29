@@ -80,6 +80,9 @@ import EntrenarModelo from "./pages/prediccion/EntrenarModelo";
 import PrediccionVentas from "./pages/prediccion/PrediccionVentas";
 import TopProductos from "./pages/prediccion/TopProductos";
 
+// REPORTES
+import Reportes from "./pages/reportes/Reportes";
+
 export default function App() {
   return (
     <Routes>
@@ -183,6 +186,8 @@ export default function App() {
           <Route path="ventas" element={<PrediccionVentas />} />
           <Route path="top-productos" element={<TopProductos />} />
         </Route>
+        
+        <Route path="reportes" element={<Reportes />} />
 
       </Route>
     </Routes>

@@ -229,7 +229,7 @@ const DashboardPrediccion = () => {
                         color: "#fff",
                       }}
                       itemStyle={{ color: "#fff" }} 
-                      labelStyle={{ color: "#aaa" }}                      
+                      labelStyle={{ color: "#ffff" }}                      
                     />
                     <Legend
                       formatter={(value) => (
@@ -271,7 +271,7 @@ const DashboardPrediccion = () => {
                         </span>
                       </td>
                       <td style={tdStyle}>{p.distribuidor__pais__nombre}</td>
-                      <td style={{ ...tdStyle, textAlign: "right", fontWeight: 600, color: "#fff", }}>
+                      <td style={{ ...tdStyle, textAlign: "right", fontWeight: 600, color: "#000000", }}>
                         {p.cantidad_unidades.toLocaleString()}
                         
                       </td>

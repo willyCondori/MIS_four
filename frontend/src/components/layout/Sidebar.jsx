@@ -17,7 +17,6 @@ const modules = [
   { title: "Aduanas",        icon: <FaFileInvoice />,  path: "/aduanas" },
   { title: "Motor IA",       icon: <FaRobot />,        path: "/Prediccion" },
   { title: "Reportes",       icon: <FaFileExport />,   path: "/reportes" },
-  { title: "Mapa Global",    icon: <FaGlobe />,        path: "/geografico/mapa" },
 ];
 
 export default function Sidebar({ open, setOpen }) {
