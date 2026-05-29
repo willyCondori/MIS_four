@@ -1,27 +1,31 @@
-import pandas as pd
+import os
 import joblib
-from sklearn.ensemble import RandomForestRegressor
+import pandas as pd
 
-from distribuidores.models import SellOut
+from sklearn.ensemble import RandomForestRegressor
+from comercial.models import VentaHistorica
+
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+MODEL_PATH = os.path.join(BASE_DIR, "ml_model.pkl")
 
 
 def load_data():
-    qs = SellOut.objects.all().values(
-        "fecha",
-        "cantidad_vendida",
+    qs = VentaHistorica.objects.all().values(
+        "fecha_venta",
+        "cantidad_unidades",
         "producto_id",
         "distribuidor_id",
-        "precio_venta_usd"
+        "precio_unitario_usd"
     )
 
     df = pd.DataFrame(qs)
 
-    df["fecha"] = pd.to_datetime(df["fecha"])
+    if df.empty:
+        return df
 
-    df["mes"] = df["fecha"].dt.month
-    df["anio"] = df["fecha"].dt.year
-
-    df = df.dropna()
+    df["fecha_venta"] = pd.to_datetime(df["fecha_venta"])
+    df["mes"] = df["fecha_venta"].dt.month
+    df["anio"] = df["fecha_venta"].dt.year
 
     return df
 
@@ -29,15 +33,18 @@ def load_data():
 def train_model():
     df = load_data()
 
+    if df.empty:
+        raise ValueError("No hay datos para entrenar")
+
     X = df[[
         "producto_id",
         "distribuidor_id",
-        "precio_venta_usd",
+        "precio_unitario_usd",
         "mes",
         "anio"
     ]]
 
-    y = df["cantidad_vendida"]
+    y = df["cantidad_unidades"]
 
     model = RandomForestRegressor(
         n_estimators=200,
@@ -46,6 +53,6 @@ def train_model():
 
     model.fit(X, y)
 
-    joblib.dump(model, "ml_model.pkl")
+    joblib.dump(model, MODEL_PATH)
 
     return model

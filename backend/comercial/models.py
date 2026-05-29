@@ -30,3 +30,42 @@ class VentaHistorica(models.Model):
 
     def __str__(self):
         return f"Venta {self.producto.nombre} - Cant: {self.cantidad_unidades} ({self.fecha_venta})"
+    
+class Campania(models.Model):
+    nombre = models.CharField(max_length=150)
+    objetivo_ventas = models.DecimalField(max_digits=10, decimal_places=2)
+    presupuesto = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
+
+    fecha_inicio = models.DateField()
+    fecha_fin = models.DateField()
+
+    descripcion = models.TextField(blank=True, null=True)
+
+    canal = models.CharField(
+        max_length=50,
+        choices=[
+            ("email", "Email"),
+            ("redes", "Redes Sociales"),
+            ("distribuidores", "Distribuidores"),
+            ("ads", "Publicidad"),
+        ],
+        default="email"
+    )
+
+    estado = models.CharField(
+        max_length=20,
+        choices=[
+            ("planificada", "Planificada"),
+            ("activa", "Activa"),
+            ("finalizada", "Finalizada"),
+        ],
+        default="planificada"
+    )
+
+    ventas_generadas = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    conversion_rate = models.FloatField(default=0)
+
+    creado_en = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.nombre    

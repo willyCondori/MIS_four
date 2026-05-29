@@ -30,6 +30,8 @@ import EditarFitosanitarios from "./pages/aduanas/fitosanitarios/EditarFitosanit
 import Ventas from "./pages/comercial/Ventas";
 import ReporteVentasPais from "./pages/comercial/ReporteVentasPais";
 import Comercial from "./pages/comercial/Comercial";
+import Campanias from "./pages/comercial/Campanias";
+import CampaniasReporte from "./pages/comercial/CampaniasReporte";
 
 // DISTRIBUIDORES
 import Distribuidor from "./pages/distribuidores/Distribuidor";
@@ -70,6 +72,13 @@ import DocumentoEdit from "./pages/logistica/documentos/DocumentoEdit";
 import ProductosPage from "./pages/productos/ProductosPage";
 import ProductoCreate from "./pages/productos/ProductoCreate";
 import ProductoEdit from "./pages/productos/ProductoEdit";
+
+// PREDICCION
+import Prediccion from "./pages/prediccion/Prediccion";
+import DashboardPrediccion from "./pages/prediccion/DashboardPrediccion";
+import EntrenarModelo from "./pages/prediccion/EntrenarModelo";
+import PrediccionVentas from "./pages/prediccion/PrediccionVentas";
+import TopProductos from "./pages/prediccion/TopProductos";
 
 export default function App() {
   return (
@@ -118,6 +127,8 @@ export default function App() {
         <Route path="/comercial" element={<Comercial />}>
           <Route path="ventas" element={<Ventas />} />
           <Route path="reporte-pais" element={<ReporteVentasPais />} />
+          <Route path="campanias" element={<Campanias />} />
+          <Route path="campanias/reporte" element={<CampaniasReporte />} />
         </Route>
 
         {/* DISTRIBUIDORES */}
@@ -162,6 +173,15 @@ export default function App() {
           <Route index element={<ProductosPage />} />
           <Route path="crear" element={<ProductoCreate />} />
           <Route path="editar/:id" element={<ProductoEdit />} />
+        </Route>
+
+        {/* PREDICCION IA */}
+        <Route path="/prediccion">
+          <Route index element={<Prediccion />} />
+          <Route path="dashboard" element={<DashboardPrediccion />} />
+          <Route path="entrenar" element={<EntrenarModelo />} />
+          <Route path="ventas" element={<PrediccionVentas />} />
+          <Route path="top-productos" element={<TopProductos />} />
         </Route>
 
       </Route>

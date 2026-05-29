@@ -33,6 +33,23 @@ export default function Comercial() {
           </NavLink>
         </div>
 
+        <div className="aduanas-panel">
+          <h3>Campañas</h3>
+          <p>Gestiona las campañas comerciales y su seguimiento.</p>
+
+          <NavLink to="campanias" className="panel-btn">
+            Entrar
+          </NavLink>
+        </div>
+
+        <div className="aduanas-panel">
+          <h3>Reporte de Campañas</h3>
+          <p>Analiza el rendimiento de las campañas comerciales.</p>
+
+          <NavLink to="campanias/reporte" className="panel-btn">
+            Entrar
+          </NavLink>
+        </div>        
       </div>
 
       {/* CONTENIDO DINÁMICO */}
