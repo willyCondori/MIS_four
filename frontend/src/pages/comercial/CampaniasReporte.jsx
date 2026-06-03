@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getCampaniasReporte } from "../../services/comercialService";
+import { useNavigate } from "react-router-dom";
 
 const CampaniasReporte = () => {
   const [data, setData] = useState([]);
@@ -7,6 +8,7 @@ const CampaniasReporte = () => {
   useEffect(() => {
     fetchData();
   }, []);
+  const navigate = useNavigate();
 
   const fetchData = async () => {
     const res = await getCampaniasReporte();
@@ -15,13 +17,15 @@ const CampaniasReporte = () => {
 
   return (
     // Aplicamos el contenedor principal
-    <div className="comercial-container">
-      <h1 className="comercial-title text-cyan-300">
-        Reporte de Campañas vs Ventas
-      </h1>
+    <div className="aduanas-table-card">
+      <div className="aduanas-table-top">
+        <div>
+          <h2 className="table-title">Reporte Campañas</h2>
+        </div>
+      </div>
 
       <div className="comercial-card comercial-table-container">
-        <table className="comercial-table">
+        <table className="aduanas-table">
           <thead>
             <tr>
               <th>Campaña</th>
@@ -29,6 +33,7 @@ const CampaniasReporte = () => {
               <th>Ventas</th>
               <th>Diferencia</th>
               <th>Estado</th>
+              <th>Detalles</th>
             </tr>
           </thead>
 
@@ -50,6 +55,14 @@ const CampaniasReporte = () => {
                     </span>
                   )}
                 </td>
+                <td>
+                  <button
+                    className="btn-primary"
+                    onClick={() => navigate(`/comercial/campanias/${c.id}/estadisticas/`)}
+                  >
+                    Ver Estadísticas
+                  </button>
+              </td>
               </tr>
             ))}
           </tbody>

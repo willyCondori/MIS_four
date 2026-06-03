@@ -18,6 +18,10 @@ export const getCampaniasReporte = () =>
 export const createCampania = (data) =>
   apiClient.post("/comercial/campanias/", data);
 
+export const getCampaniaDetalle = (id) =>
+  apiClient.get(
+    `/comercial/campanias/${id}/estadisticas/`
+  );
 
 // =========================
 // REPORTE POR PAÍS

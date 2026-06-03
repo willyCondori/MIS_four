@@ -14,10 +14,15 @@ export default function Campanias() {
   };
 
   return (
-    <div className="page">
-      <h1 className="title">📣 Campañas CRM</h1>
+    <div className="aduanas-table-card">
+      {/* HEADER */}
+      <div className="aduanas-table-top">
+        <div>
+          <h2 className="table-title">Campañas</h2>
+        </div>
+      </div>
 
-      <table className="table">
+      <table className="aduanas-table">
         <thead>
           <tr>
             <th>Nombre</th>

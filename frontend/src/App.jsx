@@ -32,6 +32,7 @@ import ReporteVentasPais from "./pages/comercial/ReporteVentasPais";
 import Comercial from "./pages/comercial/Comercial";
 import Campanias from "./pages/comercial/Campanias";
 import CampaniasReporte from "./pages/comercial/CampaniasReporte";
+import CampaniaDetalle from "./pages/comercial/CampaniaDetalle";
 
 // DISTRIBUIDORES
 import Distribuidor from "./pages/distribuidores/Distribuidor";
@@ -132,6 +133,7 @@ export default function App() {
           <Route path="reporte-pais" element={<ReporteVentasPais />} />
           <Route path="campanias" element={<Campanias />} />
           <Route path="campanias/reporte" element={<CampaniasReporte />} />
+          <Route path="campanias/:id/estadisticas" element={<CampaniaDetalle />} />        
         </Route>
 
         {/* DISTRIBUIDORES */}

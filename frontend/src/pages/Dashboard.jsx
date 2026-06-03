@@ -69,7 +69,11 @@ const VentasHistoricasDashboard = () => {
       const chartData = Object.entries(agrupado).map(([fecha, total]) => ({
         fecha,
         total,
-      }));
+      }))
+      .sort(
+        (a, b) =>
+          new Date(a.fecha) - new Date(b.fecha)
+      );
 
       setVentas(chartData);
     } catch (error) {

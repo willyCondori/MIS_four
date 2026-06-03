@@ -8,6 +8,7 @@ from geografico.models import PaisDestino
 from operaciones_logisticas.models import Exportacion
 from distribuidores.models import Distribuidor, SellOut
 from base_aduanera.models import Arancel
+from crm.models import OportunidadDistribuidor
 
 
 # =========================================================
@@ -333,6 +334,58 @@ def hoja_aranceles(ws):
 
     aplicar_estilos(ws)
 
+# =========================================================
+# HOJA CRM
+# =========================================================
+
+def hoja_crm(ws):
+
+    headers = [
+        "ID",
+        "Distribuidor",
+        "Titulo",
+        "Descripcion",
+        "Estado",
+        "Monto Estimado",
+        "Fecha Cierre Estimada",
+        "Fecha Creacion",
+        "Fecha Actualizacion",
+    ]
+
+    ws.append(headers)
+
+    oportunidades = OportunidadDistribuidor.objects.select_related(
+        "distribuidor"
+    )
+
+    for o in oportunidades:
+
+        ws.append([
+            str(o.id),
+
+            o.distribuidor.razon_social
+            if o.distribuidor else "",
+
+            o.titulo,
+
+            o.descripcion or "",
+
+            o.get_estado_display(),
+
+            float(o.monto_estimado)
+            if o.monto_estimado else 0,
+
+            o.fecha_cierre_estimada.strftime("%Y-%m-%d")
+            if o.fecha_cierre_estimada else "",
+
+            o.created_at.strftime("%Y-%m-%d %H:%M")
+            if o.created_at else "",
+
+            o.updated_at.strftime("%Y-%m-%d %H:%M")
+            if o.updated_at else "",
+        ])
+
+    aplicar_estilos(ws)
 
 # =========================================================
 # EXPORTAR TODO
@@ -384,11 +437,15 @@ def exportar_todo_excel(request):
     # =====================================================
     ws7 = wb.create_sheet(title="Aranceles")
     hoja_aranceles(ws7)
+    
+    ws8 = wb.create_sheet(title="CRM")
+    hoja_crm(ws8)
 
     return generar_response_excel(
         wb,
         "crm_completo.xlsx"
     )
+
 
 
 # =========================================================
@@ -521,4 +578,22 @@ def exportar_aranceles_excel(request):
     return generar_response_excel(
         wb,
         "aranceles.xlsx"
+    )
+
+# =========================================================
+# EXPORTAR SOLO CRM
+# =========================================================
+
+def exportar_crm_excel(request):
+
+    wb = Workbook()
+
+    ws = wb.active
+    ws.title = "CRM"
+
+    hoja_crm(ws)
+
+    return generar_response_excel(
+        wb,
+        "crm.xlsx"
     )

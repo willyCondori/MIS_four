@@ -1,5 +1,6 @@
 from django.urls import path
 from .views import (
+    exportar_crm_excel,
     exportar_todo_excel,
     exportar_ventas_excel,
     exportar_productos_excel,
@@ -26,4 +27,5 @@ urlpatterns = [
     path("excel/distribuidores/", exportar_distribuidores_excel, name="excel_distribuidores"),
     path("excel/sellout/", exportar_sellout_excel, name="excel_sellout"),
     path("excel/aranceles/", exportar_aranceles_excel, name="excel_aranceles"),
+    path("exportaciones/crm/", exportar_crm_excel, name="exportar-crm"),
 ]
