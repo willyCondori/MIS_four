@@ -48,14 +48,11 @@ INSTALLED_APPS = [
     'operaciones_logisticas',
     'base_aduanera',
     'comercial',
-<<<<<<< HEAD
     'usuarios',
     'rol',
-=======
     "crm",
     "ml",
     "reportes",
->>>>>>> versionFinal
 ]
 
 REST_FRAMEWORK = {

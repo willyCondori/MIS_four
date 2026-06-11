@@ -27,11 +27,8 @@ urlpatterns = [
     path('api/productos/', include('productos.urls')),
     path('api/comercial/', include('comercial.urls')),
     path("api/ml/", include("ml.urls")),
-<<<<<<< HEAD
     path('api/roles/', include('rol.urls')),
     path('api/usuarios/', include('usuarios.urls')),
-=======
     path("api/reportes/", include("reportes.urls")),
     path("api/crm/", include("crm.urls")),
->>>>>>> versionFinal
 ]

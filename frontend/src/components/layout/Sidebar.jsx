@@ -19,90 +19,72 @@ const ROLES = {
   OPERADOR: "Operador",
 };
 
-<<<<<<< HEAD
-const modules = [
-  {
-    title: "Dashboard",
-    icon: <FaBars />,
-    path: "/dashboard",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE, ROLES.OPERADOR],
-  },
+  const modules = [
+    {
+      title: "Dashboard",
+      icon: <FaBars />,
+      path: "/dashboard",
+      roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE, ROLES.OPERADOR],
+    },
 
-  {
-    title: "Empresas",
-    icon: <FaBuilding />,
-    path: "/empresas",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
-  {
-    title: "Distribuidores",
-    icon: <FaUsers />,
-    path: "/distribuidores",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
-  {
-    title: "Productos",
-    icon: <FaBox />,
-    path: "/productos",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
-  {
-    title: "Comercial",
-    icon: <FaChartLine />,
-    path: "/comercial",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
+    {
+      title: "Empresas",
+      icon: <FaBuilding />,
+      path: "/empresas",
+      roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
+    },
+    {
+      title: "Distribuidores",
+      icon: <FaUsers />,
+      path: "/distribuidores",
+      roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
+    },
+    {
+      title: "Productos",
+      icon: <FaBox />,
+      path: "/productos",
+      roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
+    },
+    {
+      title: "Comercial",
+      icon: <FaChartLine />,
+      path: "/comercial",
+      roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
+    },
 
-  // OPERADOR
-  {
-    title: "Aduanas",
-    icon: <FaFileInvoice />,
-    path: "/aduanas",
-    roles: [ROLES.OPERADOR],
-  },
-  {
-    title: "Logística",
-    icon: <FaTruck />,
-    path: "/logistica",
-    roles: [ROLES.OPERADOR],
-  },
-  {
-    title: "Geográfico",
-    icon: <FaMapMarkedAlt />,
-    path: "/geografico",
-    roles: [ROLES.OPERADOR],
-  },
+    // OPERADOR
+    {
+      title: "Aduanas",
+      icon: <FaFileInvoice />,
+      path: "/aduanas",
+      roles: [ROLES.OPERADOR],
+    },
+    {
+      title: "Logística",
+      icon: <FaTruck />,
+      path: "/logistica",
+      roles: [ROLES.OPERADOR],
+    },
+    {
+      title: "Geográfico",
+      icon: <FaMapMarkedAlt />,
+      path: "/geografico",
+      roles: [ROLES.OPERADOR],
+    },
 
-  {
-    title: "Motor IA",
-    icon: <FaRobot />,
-    path: "/Prediccion",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
-  {
-    title: "Reportes",
-    icon: <FaFileExport />,
-    path: "/reportes",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
-  {
-    title: "Mapa Global",
-    icon: <FaGlobe />,
-    path: "/geografico/mapa",
-    roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
-  },
-=======
-  { title: "Empresas",       icon: <FaBuilding />,    path: "/empresas" },
-  { title: "Distribuidores", icon: <FaUsers />,        path: "/distribuidores" },
-  { title: "Productos",      icon: <FaBox />,          path: "/productos" },
-  { title: "Logística",      icon: <FaTruck />,        path: "/logistica" },
-  { title: "Geográfico",     icon: <FaMapMarkedAlt />, path: "/geografico" },
-  { title: "Comercial",      icon: <FaChartLine />,    path: "/comercial" },
-  { title: "Aduanas",        icon: <FaFileInvoice />,  path: "/aduanas" },
-  { title: "Motor IA",       icon: <FaRobot />,        path: "/Prediccion" },
-  { title: "Reportes",       icon: <FaFileExport />,   path: "/reportes" },
->>>>>>> versionFinal
-];
+    {
+      title: "Motor IA",
+      icon: <FaRobot />,
+      path: "/Prediccion",
+      roles: [ROLES.GERENTE],
+    },
+    {
+      title: "Reportes",
+      icon: <FaFileExport />,
+      path: "/reportes",
+      roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
+    },
+  ]
 
 export default function Sidebar({ open, setOpen }) {
   const navigate = useNavigate();
