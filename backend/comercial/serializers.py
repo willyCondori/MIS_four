@@ -2,6 +2,7 @@ from rest_framework import serializers
 from .models import VentaHistorica
 from productos.serializers import ProductoSerializer  # O el nombre de tu serializer de productos
 from distribuidores.serializers import DistribuidorSerializer  # O el de distribuidores
+from .models import Campania
 
 # Serializer optimizado para lectura (GET) con datos anidados detallados
 class VentaHistoricaReadSerializer(serializers.ModelSerializer):
@@ -30,3 +31,16 @@ class VentaHistoricaWriteSerializer(serializers.ModelSerializer):
         model = VentaHistorica
         fields = '__all__'
         read_only_fields = ['total_venta_usd'] # Se calcula en el método save() del modelo
+
+class CampaniaSerializer(serializers.ModelSerializer):
+
+    tasa_conversion = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Campania
+        fields = '__all__'  # o lista explícita si quieres
+
+    def get_tasa_conversion(self, obj):
+        if obj.objetivo_ventas == 0:
+            return 0
+        return round(float(obj.ventas_generadas) / float(obj.objetivo_ventas) * 100, 2) 

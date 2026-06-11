@@ -25,12 +25,9 @@ SECRET_KEY = 'django-insecure-e=2#0470q7(#h7=qok99ia*dw5h-!*^b9_8aq_^lssl+$(gq5b
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["*"]
 
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-]
+CORS_ALLOW_ALL_ORIGINS = True 
 
 # Application definition
 
@@ -50,13 +47,20 @@ INSTALLED_APPS = [
     'distribuidores',
     'operaciones_logisticas',
     'base_aduanera',
-    'motor_ia',
     'comercial',
+    'usuarios',
+    'rol',
+    "crm",
+    "ml",
+    "reportes",
 ]
 
 REST_FRAMEWORK = {
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.PageNumberPagination",
-    "PAGE_SIZE": 20
+    "PAGE_SIZE": 20,
+    "DEFAULT_AUTHENTICATION_CLASSES": (
+        "usuarios.auth.JWTAuthentication",
+    )
 }
 
 MIDDLEWARE = [

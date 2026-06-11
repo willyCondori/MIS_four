@@ -3,27 +3,34 @@ import {
   getProducto,
   updateProducto,
 } from "../../services/productosService";
+
 import ProductoForm from "./ProductoForm";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 const ProductoEdit = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getProducto(id).then((res) => {
-      setData(res.data);
-    });
+    getProducto(id)
+      .then((res) => {
+        setData(res.data);
+      })
+      .catch((err) => {
+        console.error(err);
+        setData(null);
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, [id]);
-
-  if (!data) return <p>Cargando...</p>;
 
   const handleSubmit = async (form) => {
     const payload = {
       ...form,
-
       empresa: Number(form.empresa),
 
       peso_unitario_kg: form.peso_unitario_kg
@@ -38,7 +45,6 @@ const ProductoEdit = () => {
         ? Number(form.vida_util_dias)
         : null,
 
-      // 🔥 FIX booleanos por seguridad
       requiere_cert_origen: Boolean(form.requiere_cert_origen),
       requiere_cert_sanitario: Boolean(form.requiere_cert_sanitario),
       es_producto_controlado: Boolean(form.es_producto_controlado),
@@ -48,21 +54,55 @@ const ProductoEdit = () => {
     try {
       await updateProducto(id, payload);
       alert("Actualizado correctamente");
+      navigate("/productos"); // UX mejorada
     } catch (err) {
       console.log("ERROR BACKEND:", err.response?.data);
       alert("Error al actualizar");
     }
   };
 
-  return (
-    <div>
-      <button onClick={() => navigate(-1)}>← Volver</button>
+  if (loading) {
+    return (
+      <div className="aduanas-loading">
+        Cargando producto...
+      </div>
+    );
+  }
 
+  if (!data) {
+    return (
+      <div className="aduanas-error">
+        Producto no encontrado
+      </div>
+    );
+  }
+
+  return (
+    <div className="aduanas-table-card">
+
+      {/* HEADER */}
+      <div className="aduanas-table-top">
+        <div>
+          <p className="table-mini-label">PRODUCTOS</p>
+          <h2 className="table-title">Editar Producto</h2>
+        </div>
+
+        <button
+          className="table-btn"
+          onClick={() => navigate(-1)}
+          title="Volver"
+        >
+          ←
+        </button>
+      </div>
+
+      {/* FORM */}
       <ProductoForm
         initialData={data}
         buttonText="Actualizar"
         onSubmit={handleSubmit}
       />
+
     </div>
   );
 };

@@ -9,6 +9,8 @@ class Producto(models.Model):
     categoria = models.CharField(max_length=100, blank=True, null=True)
     subcategoria = models.CharField(max_length=100, blank=True, null=True)
     unidad_medida = models.CharField(max_length=20)
+    precio = models.DecimalField(max_digits=12, decimal_places=2, blank=True, null=True)
+    
     peso_unitario_kg = models.DecimalField(max_digits=10, decimal_places=4, blank=True, null=True)
     volumen_unitario_m3 = models.DecimalField(max_digits=10, decimal_places=6, blank=True, null=True)
     

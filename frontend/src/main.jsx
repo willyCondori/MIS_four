@@ -14,6 +14,8 @@ import "./styles/Empresas/Empresas.css";
 import "./styles/Geografico/Geografico.css";
 import "./styles/Logistica/Logistica.css";
 import "./styles/Producto/Productos.css";
+import "./styles/prediccion/Prediccion.css";
+import "./styles/login.css";
 
 import App from "./App";
 

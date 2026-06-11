@@ -23,8 +23,12 @@ urlpatterns = [
     path('api/distribuidores/', include('distribuidores.urls')),
     path('api/empresas/', include('empresas.urls')),
     path('api/geografico/', include('geografico.urls')),
-    path('api/motor/', include('motor_ia.urls')),
     path('api/logistica/', include('operaciones_logisticas.urls')),
     path('api/productos/', include('productos.urls')),
     path('api/comercial/', include('comercial.urls')),
+    path("api/ml/", include("ml.urls")),
+    path('api/roles/', include('rol.urls')),
+    path('api/usuarios/', include('usuarios.urls')),
+    path("api/reportes/", include("reportes.urls")),
+    path("api/crm/", include("crm.urls")),
 ]

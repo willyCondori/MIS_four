@@ -1,31 +1,55 @@
 import { NavLink, Outlet } from "react-router-dom";
 
-
 const Geografico = () => {
   return (
-    <div className="geografico-container">
+    <div className="aduanas-wrapper">
 
-      <h1 className="titulo-modulo">
-        Módulo Geográfico
-      </h1>
+      {/* HEADER */}
+      <div className="aduanas-table-top">
 
-      <div className="tabs">
+        <div>
+          <p className="table-mini-label">MÓDULO</p>
+          <h1 className="table-title">Geográfico</h1>
+        </div>
 
-        <NavLink to="lista" className="tab">
+      </div>
+
+      {/* NAV SELECTOR ERP */}
+      <div className="aduanas-nav">
+
+        <NavLink
+          to="lista"
+          className={({ isActive }) =>
+            isActive ? "selector-item active" : "selector-item"
+          }
+        >
           Países
         </NavLink>
 
-        <NavLink to="crear" className="tab">
+        <NavLink
+          to="crear"
+          className={({ isActive }) =>
+            isActive ? "selector-item active" : "selector-item"
+          }
+        >
           Crear País
         </NavLink>
 
-        <NavLink to="inactivos" className="tab">
+        <NavLink
+          to="inactivos"
+          className={({ isActive }) =>
+            isActive ? "selector-item active" : "selector-item"
+          }
+        >
           Inactivos
         </NavLink>
 
       </div>
 
-      <Outlet />
+      {/* CONTENT */}
+      <div className="aduanas-content">
+        <Outlet />
+      </div>
 
     </div>
   );

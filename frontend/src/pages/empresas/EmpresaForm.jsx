@@ -20,7 +20,6 @@ const EmpresaForm = ({
   onSubmit,
   buttonText = "Guardar",
 }) => {
-
   const [form, setForm] = useState(initialData);
 
   const handleChange = (e) => {
@@ -38,112 +37,151 @@ const EmpresaForm = ({
   };
 
   return (
-    <form className="empresa-form" onSubmit={handleSubmit}>
+    <div className="aduanas-form-card">
 
-      <input
-        type="text"
-        name="razon_social"
-        placeholder="Razón Social"
-        value={form.razon_social}
-        onChange={handleChange}
-        required
-      />
+      <form className="aduanas-form" onSubmit={handleSubmit}>
 
-      <input
-        type="text"
-        name="ruc_nit"
-        placeholder="RUC / NIT"
-        value={form.ruc_nit}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="pais_origen"
-        placeholder="País Origen"
-        value={form.pais_origen}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="direccion"
-        placeholder="Dirección"
-        value={form.direccion}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="telefono"
-        placeholder="Teléfono"
-        value={form.telefono}
-        onChange={handleChange}
-      />
-
-      <input
-        type="email"
-        name="email"
-        placeholder="Correo"
-        value={form.email}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="representante"
-        placeholder="Representante"
-        value={form.representante}
-        onChange={handleChange}
-      />
-
-      <input
-        type="text"
-        name="cert_otros"
-        placeholder="Otras Certificaciones"
-        value={form.cert_otros}
-        onChange={handleChange}
-      />
-
-      <div className="checks">
-
-        <label>
+        {/* Razón Social */}
+        <div className="form-group">
+          <label className="form-label">Razón Social</label>
           <input
-            type="checkbox"
-            name="cert_iso9001"
-            checked={form.cert_iso9001}
+            className="form-input"
+            type="text"
+            name="razon_social"
+            value={form.razon_social}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        {/* RUC / NIT */}
+        <div className="form-group">
+          <label className="form-label">RUC / NIT</label>
+          <input
+            className="form-input"
+            type="text"
+            name="ruc_nit"
+            value={form.ruc_nit}
             onChange={handleChange}
           />
-          ISO 9001
-        </label>
+        </div>
 
-        <label>
+        {/* País */}
+        <div className="form-group">
+          <label className="form-label">País Origen</label>
           <input
-            type="checkbox"
-            name="cert_bpm"
-            checked={form.cert_bpm}
+            className="form-input"
+            type="text"
+            name="pais_origen"
+            value={form.pais_origen}
             onChange={handleChange}
           />
-          BPM
-        </label>
+        </div>
 
-        <label>
+        {/* Dirección */}
+        <div className="form-group">
+          <label className="form-label">Dirección</label>
           <input
-            type="checkbox"
-            name="cert_haccp"
-            checked={form.cert_haccp}
+            className="form-input"
+            type="text"
+            name="direccion"
+            value={form.direccion}
             onChange={handleChange}
           />
-          HACCP
-        </label>
+        </div>
 
-      </div>
+        {/* Teléfono */}
+        <div className="form-group">
+          <label className="form-label">Teléfono</label>
+          <input
+            className="form-input"
+            type="text"
+            name="telefono"
+            value={form.telefono}
+            onChange={handleChange}
+          />
+        </div>
 
-      <button type="submit" className="btn-guardar">
-        {buttonText}
-      </button>
+        {/* Email */}
+        <div className="form-group">
+          <label className="form-label">Correo</label>
+          <input
+            className="form-input"
+            type="email"
+            name="email"
+            value={form.email}
+            onChange={handleChange}
+          />
+        </div>
 
-    </form>
+        {/* Representante */}
+        <div className="form-group">
+          <label className="form-label">Representante</label>
+          <input
+            className="form-input"
+            type="text"
+            name="representante"
+            value={form.representante}
+            onChange={handleChange}
+          />
+        </div>
+
+        {/* Otras Certificaciones */}
+        <div className="form-group">
+          <label className="form-label">Otras Certificaciones</label>
+          <input
+            className="form-input"
+            type="text"
+            name="cert_otros"
+            value={form.cert_otros}
+            onChange={handleChange}
+          />
+        </div>
+
+        {/* CHECKS */}
+        <div className="form-group" style={{ gridColumn: "1 / -1" }}>
+          <label className="form-label">Certificaciones</label>
+
+          <div className="form-checkbox">
+            <input
+              type="checkbox"
+              name="cert_iso9001"
+              checked={form.cert_iso9001}
+              onChange={handleChange}
+            />
+            <span>ISO 9001</span>
+          </div>
+
+          <div className="form-checkbox">
+            <input
+              type="checkbox"
+              name="cert_bpm"
+              checked={form.cert_bpm}
+              onChange={handleChange}
+            />
+            <span>BPM</span>
+          </div>
+
+          <div className="form-checkbox">
+            <input
+              type="checkbox"
+              name="cert_haccp"
+              checked={form.cert_haccp}
+              onChange={handleChange}
+            />
+            <span>HACCP</span>
+          </div>
+        </div>
+
+        {/* BOTÓN */}
+        <div className="form-actions">
+          <button type="submit" className="form-btn">
+            {buttonText}
+          </button>
+        </div>
+
+      </form>
+    </div>
   );
 };
 

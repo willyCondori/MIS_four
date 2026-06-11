@@ -1,5 +1,19 @@
 @import "./variables.css";
 
+/* ─── VARIABLES DE DISEÑO (Adaptadas) ──────────────── */
+:root {
+  --bg-primary: #F5F4F0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #888780;
+  --text-muted: #B4B2A9;
+  --accent-blue: #185FA5;
+  --accent-green: #3B6D11;
+  --border-color: #D3D1C7;
+  --font-main: 'Barlow', sans-serif;
+  --font-condensed: 'Barlow Condensed', sans-serif;
+}
+
+/* ─── RESET & BASE ─────────────────────────────────── */
 * {
   margin: 0;
   padding: 0;
@@ -9,8 +23,9 @@
 body {
   background: var(--bg-primary);
   color: var(--text-primary);
-  font-family: "Inter", sans-serif;
+  font-family: var(--font-main);
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -21,10 +36,29 @@ a {
 button {
   cursor: pointer;
   border: none;
+  font-family: var(--font-main);
 }
 
 input,
 select,
 textarea {
   outline: none;
+  font-family: var(--font-main);
+}
+
+/* ─── UTILIDADES ESTÉTICAS ─────────────────────────── */
+/* Clase para mantener consistencia en títulos */
+.heading-condensed {
+  font-family: var(--font-condensed);
+  text-transform: uppercase;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+/* Clase para etiquetas pequeñas */
+.label-style {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }

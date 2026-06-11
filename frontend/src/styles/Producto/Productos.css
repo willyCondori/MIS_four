@@ -1,31 +1,170 @@
+/* ───────────────── PRODUCTOS PAGE ───────────────── */
+
 .prod-page {
-  padding: 20px;
+  padding: 24px;
+  min-height: 100vh;
+
+  background: var(--bg-main);
+  font-family: 'Barlow', sans-serif;
+  color: var(--text-main);
 }
+
+/* ───────────────── TABLE CARD ───────────────── */
+
+.prod-table-card {
+  background: var(--bg-card);
+
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+
+  overflow: hidden;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,.03);
+}
+
+/* ───────────────── TABLE ───────────────── */
 
 .prod-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  min-width: 900px;
 }
 
-.prod-table th,
-.prod-table td {
-  border: 1px solid #ddd;
-  padding: 8px;
+/* HEADER */
+.prod-table th {
+  padding: 18px 24px;
+
+  text-align: left;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: var(--text-muted);
+
+  border-bottom: 1px solid var(--border-color);
+
+  background: #F8F7F4;
 }
+
+/* ROWS */
+.prod-table td {
+  padding: 18px 24px;
+
+  border-bottom: 1px solid #ECEAE3;
+
+  font-size: 14px;
+  color: var(--text-main);
+
+  vertical-align: middle;
+}
+
+/* HOVER ROW */
+.prod-table tbody tr:hover {
+  background: rgba(24,95,165,.03);
+}
+
+/* ───────────────── FORM ───────────────── */
 
 .prod-form {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 700px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 22px;
+
+  max-width: 800px;
+
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+
+  padding: 28px;
+
+  box-shadow: 0 4px 20px rgba(0,0,0,.03);
 }
 
+/* INPUT GROUP */
+.prod-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prod-form label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* INPUTS */
+.prod-form input,
+.prod-form select,
+.prod-form textarea {
+  height: 44px;
+
+  padding: 0 14px;
+
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+
+  background: #fff;
+
+  font-size: 14px;
+  color: var(--text-main);
+
+  outline: none;
+
+  transition: all .2s ease;
+}
+
+.prod-form textarea {
+  min-height: 90px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+.prod-form input:focus,
+.prod-form select:focus,
+.prod-form textarea:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px var(--accent-blue-light);
+}
+
+/* ───────────────── BUTTON CREATE ───────────────── */
+
 .btn-create {
-  padding: 8px 12px;
-  background: #2563eb;
+  height: 48px;
+
+  padding: 0 20px;
+
+  background: var(--accent-blue);
   color: white;
+
   border: none;
-  border-radius: 6px;
-  margin-bottom: 10px;
+  border-radius: 14px;
+
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .5px;
+
   cursor: pointer;
+
+  transition: all .2s ease;
+}
+
+.btn-create:hover {
+  transform: translateY(-2px);
+  opacity: .92;
+}
+
+/* ───────────────── TABLE WRAPPER ───────────────── */
+
+.prod-table-wrapper {
+  overflow-x: auto;
 }

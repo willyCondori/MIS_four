@@ -19,7 +19,6 @@ const PaisForm = ({
   onSubmit,
   buttonText = "Guardar",
 }) => {
-
   const [form, setForm] = useState(initialData);
 
   const handleChange = (e) => {
@@ -37,103 +36,140 @@ const PaisForm = ({
   };
 
   return (
-    <form className="pais-form" onSubmit={handleSubmit}>
+    <div className="aduanas-form-card">
 
-      <label>Código ISO2</label>
-      <input
-        type="text"
-        name="codigo_iso2"
-        placeholder="Código ISO2"
-        value={form.codigo_iso2}
-        onChange={handleChange}
-      />
+      <form className="aduanas-form" onSubmit={handleSubmit}>
 
-      <label>Código ISO3</label>
-      <input
-        type="text"
-        name="codigo_iso3"
-        placeholder="Código ISO3"
-        value={form.codigo_iso3}
-        onChange={handleChange}
-      />
+        {/* ISO2 */}
+        <div className="form-group">
+          <label className="form-label">Código ISO2</label>
+          <input
+            className="form-input"
+            type="text"
+            name="codigo_iso2"
+            value={form.codigo_iso2}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Nombre</label>
-      <input
-        type="text"
-        name="nombre"
-        placeholder="Nombre"
-        value={form.nombre}
-        onChange={handleChange}
-      />
+        {/* ISO3 */}
+        <div className="form-group">
+          <label className="form-label">Código ISO3</label>
+          <input
+            className="form-input"
+            type="text"
+            name="codigo_iso3"
+            value={form.codigo_iso3}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Nombre Inglés</label>
-      <input
-        type="text"
-        name="nombre_en"
-        placeholder="Nombre Inglés"
-        value={form.nombre_en}
-        onChange={handleChange}
-      />
+        {/* Nombre */}
+        <div className="form-group">
+          <label className="form-label">Nombre</label>
+          <input
+            className="form-input"
+            type="text"
+            name="nombre"
+            value={form.nombre}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Región</label>
-      <input
-        type="text"
-        name="region"
-        placeholder="Región"
-        value={form.region}
-        onChange={handleChange}
-      />
+        {/* Nombre EN */}
+        <div className="form-group">
+          <label className="form-label">Nombre Inglés</label>
+          <input
+            className="form-input"
+            type="text"
+            name="nombre_en"
+            value={form.nombre_en}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Código Moneda</label>
-      <input
-        type="text"
-        name="moneda_codigo"
-        placeholder="Código Moneda"
-        value={form.moneda_codigo}
-        onChange={handleChange}
-      />
+        {/* Región */}
+        <div className="form-group">
+          <label className="form-label">Región</label>
+          <input
+            className="form-input"
+            type="text"
+            name="region"
+            value={form.region}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Nombre Moneda</label>
-      <input
-        type="text"
-        name="moneda_nombre"
-        placeholder="Nombre Moneda"
-        value={form.moneda_nombre}
-        onChange={handleChange}
-      />
+        {/* Moneda Código */}
+        <div className="form-group">
+          <label className="form-label">Código Moneda</label>
+          <input
+            className="form-input"
+            type="text"
+            name="moneda_codigo"
+            value={form.moneda_codigo}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Idioma Oficial</label>
-      <input
-        type="text"
-        name="idioma_oficial"
-        placeholder="Idioma Oficial"
-        value={form.idioma_oficial}
-        onChange={handleChange}
-      />
+        {/* Moneda Nombre */}
+        <div className="form-group">
+          <label className="form-label">Nombre Moneda</label>
+          <input
+            className="form-input"
+            type="text"
+            name="moneda_nombre"
+            value={form.moneda_nombre}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Zona Horaria</label>
-      <input
-        type="text"
-        name="zona_horaria"
-        placeholder="Zona Horaria"
-        value={form.zona_horaria}
-        onChange={handleChange}
-      />
+        {/* Idioma */}
+        <div className="form-group">
+          <label className="form-label">Idioma Oficial</label>
+          <input
+            className="form-input"
+            type="text"
+            name="idioma_oficial"
+            value={form.idioma_oficial}
+            onChange={handleChange}
+          />
+        </div>
 
-      <label>Acuerdo Comercial</label>
-      <input
-        type="text"
-        name="acuerdo_comercial"
-        placeholder="Acuerdo Comercial"
-        value={form.acuerdo_comercial}
-        onChange={handleChange}
-      />
+        {/* Zona Horaria */}
+        <div className="form-group">
+          <label className="form-label">Zona Horaria</label>
+          <input
+            className="form-input"
+            type="text"
+            name="zona_horaria"
+            value={form.zona_horaria}
+            onChange={handleChange}
+          />
+        </div>
 
-      <button type="submit" className="btn-guardar">
-        {buttonText}
-      </button>
+        {/* Acuerdo */}
+        <div className="form-group">
+          <label className="form-label">Acuerdo Comercial</label>
+          <input
+            className="form-input"
+            type="text"
+            name="acuerdo_comercial"
+            value={form.acuerdo_comercial}
+            onChange={handleChange}
+          />
+        </div>
 
-    </form>
+        {/* BOTÓN */}
+        <div className="form-actions">
+          <button type="submit" className="form-btn">
+            {buttonText}
+          </button>
+        </div>
+
+      </form>
+
+    </div>
   );
 };
 

@@ -1,13 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;600&display=swap');
 
-/* ─── LAYOUT ────────────────────────────────────────── */
+:root {
+  --sidebar-bg: #FFFFFF;
+  --sidebar-border: #D3D1C7;
+  --accent-blue: #185FA5;
+  --text-main: #1a1a1a;
+  --text-muted: #B4B2A9;
+}
+
+/* ───────────────── LAYOUT ───────────────── */
 
 .layout-container {
   display: flex;
   min-height: 100vh;
+  width: 100%;
 }
 
-/* ─── SIDEBAR ───────────────────────────────────────── */
+/* ───────────────── SIDEBAR ───────────────── */
 
 .sidebar {
   position: fixed;
@@ -15,32 +24,74 @@
   left: 0;
   height: 100vh;
   width: 240px;
-  background: #000;
-  border-right: 1px solid #111;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
   z-index: 1000;
-  transition: width 0.3s ease;
+  transition: all 0.3s ease;
   overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .sidebar.collapsed {
-  width: 100px;
+  width: 90px;
 }
 
-/* ─── MAIN CONTENT ──────────────────────────────────── */
+/* MOBILE */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 240px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar.collapsed {
+    width: 240px;
+  }
+}
+
+/* ───────────────── OVERLAY ───────────────── */
+
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 900;
+}
+
+/* ───────────────── MAIN CONTENT ───────────────── */
 
 .main-content {
   margin-left: 240px;
   flex: 1;
-  transition: margin-left 0.3s ease;
+  width: calc(100% - 240px);
+  min-height: 100vh;
+  background: #F5F4F0;
+  transition: all 0.3s ease;
+  overflow-x: hidden;
+  padding: 40px;
 }
 
-.main-content.full {
-  margin-left: 68px;
+/* cuando sidebar está colapsado */
+.main-content.collapsed {
+  margin-left: 70px;
+  width: calc(100% - 90px);
 }
 
-/* ─── TOP ───────────────────────────────────────────── */
+/* MOBILE */
+@media (max-width: 768px) {
+  .main-content,
+  .main-content.collapsed {
+    margin-left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+}
+
+/* ───────────────── TOP ───────────────── */
 
 .sidebar-top {
   display: flex;
@@ -51,204 +102,124 @@
   flex-shrink: 0;
 }
 
-.sidebar-logo {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: opacity 0.2s ease;
-}
-
-.sidebar-logo.hidden {
-  opacity: 0;
-  width: 0;
-}
-
-.sidebar-logo.visible {
-  opacity: 1;
-}
-
 .sidebar-logo-main {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 900;
   font-size: 22px;
-  color: #00AEEF;
+  color: var(--accent-blue);
   line-height: 1;
-  letter-spacing: -0.5px;
 }
 
 .sidebar-logo-sub {
   font-family: 'Barlow', sans-serif;
   font-size: 9px;
   letter-spacing: 3px;
-  color: #333;
+  color: var(--text-muted);
   text-transform: uppercase;
   margin-top: 2px;
 }
 
 .sidebar-toggle {
   background: transparent;
-  border: 1px solid #1a1a1a;
-  color: #555;
-  width: 32px;
-  height: 32px;
+  border: 1px solid var(--sidebar-border);
+  color: var(--text-main);
+  width: 34px;
+  height: 34px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 0.2s ease, color 0.2s ease;
 }
+.sidebar.collapsed .sidebar-toggle {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
 
+  background: #fff;
+  border: 1px solid var(--sidebar-border);
+  border-radius: 50%;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
 .sidebar-toggle:hover {
-  border-color: #00AEEF;
-  color: #00AEEF;
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
 }
-
-/* ─── DIVIDER ───────────────────────────────────────── */
-
-.sidebar-divider {
-  height: 1px;
-  background: #111;
-  margin: 0 0 8px;
-  flex-shrink: 0;
+.sidebar.collapsed .sidebar-logo {
+  display: none;
 }
-
-/* ─── MENU ──────────────────────────────────────────── */
+/* ───────────────── MENU ───────────────── */
 
 .sidebar-menu {
   display: flex;
   flex-direction: column;
   padding: 8px 0;
-  gap: 0;
   flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
 }
-
-.sidebar-menu::-webkit-scrollbar {
-  width: 3px;
-}
-
-.sidebar-menu::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.sidebar-menu::-webkit-scrollbar-thumb {
-  background: #1a1a1a;
-}
-
-/* ─── ITEM ──────────────────────────────────────────── */
 
 .sidebar-item {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 12px;
   padding: 13px 16px;
-  color: #444;
+  color: #888780;
   cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease;
-  white-space: nowrap;
-  overflow: hidden;
   border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+  white-space: nowrap;
 }
 
 .sidebar-item:hover {
-  color: #fff;
-  background: #0a0a0a;
+  color: var(--text-main);
+  background: #F5F4F0;
 }
 
 .sidebar-item.active {
-  color: #fff;
-  background: #080808;
-  border-left-color: #00AEEF;
+  color: var(--accent-blue);
+  background: #F5F4F0;
+  border-left-color: var(--accent-blue);
 }
-
-/* Active left indicator (replaces border trick for smooth anim) */
-.sidebar-item-indicator {
-  display: none;
-}
-
-/* ─── ICON ──────────────────────────────────────────── */
 
 .sidebar-item-icon {
-  font-size: 15px;
+  font-size: 16px;
   min-width: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: inherit;
-  transition: color 0.2s ease;
 }
-
-.sidebar-item:hover .sidebar-item-icon,
-.sidebar-item.active .sidebar-item-icon {
-  color: #00AEEF;
-}
-
-/* ─── TEXT ──────────────────────────────────────────── */
 
 .sidebar-item-text {
   font-family: 'Barlow', sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  color: inherit;
-  flex: 1;
 }
 
-/* ─── ACTIVE DOT ────────────────────────────────────── */
-
-.sidebar-item-dot {
-  width: 4px;
-  height: 4px;
-  background: #00AEEF;
-  flex-shrink: 0;
+/* ocultar texto cuando colapsa desktop */
+.sidebar.collapsed .sidebar-item-text,
+.sidebar.collapsed .sidebar-logo-sub,
+.sidebar.collapsed .sidebar-bottom {
+  display: none;
 }
 
-/* ─── BOTTOM TAG ────────────────────────────────────── */
+/* ───────────────── BOTTOM ───────────────── */
 
 .sidebar-bottom {
   padding: 20px 16px;
-  border-top: 1px solid #111;
-  flex-shrink: 0;
+  border-top: 1px solid var(--sidebar-border);
 }
 
 .sidebar-bottom-text {
   font-family: 'Barlow Condensed', sans-serif;
   font-size: 9px;
   letter-spacing: 3px;
-  color: #222;
+  color: var(--text-muted);
   text-transform: uppercase;
-  display: block;
   margin-bottom: 10px;
 }
 
 .sidebar-bottom-line {
   width: 24px;
   height: 1px;
-  background: #00AEEF;
-}
-
-/* ─── RESPONSIVE ────────────────────────────────────── */
-
-@media (max-width: 768px) {
-  .sidebar {
-    width: 68px;
-  }
-
-  .sidebar.open {
-    width: 240px;
-  }
-
-  .main-content,
-  .main-content.full {
-    margin-left: 68px;
-  }
-
-  .mobile-toggle {
-    display: block !important;
-  }
+  background: var(--accent-blue);
 }

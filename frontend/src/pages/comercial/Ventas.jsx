@@ -5,6 +5,8 @@ export default function Ventas() {
   const [ventas, setVentas] = useState([]);
   const [page, setPage] = useState(1);
   const [count, setCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     fetchData(page);
@@ -12,26 +14,53 @@ export default function Ventas() {
 
   const fetchData = async (pageNumber) => {
     try {
+      setLoading(true);
+
       const res = await getVentas(pageNumber);
-      setVentas(res.data.results);
-      setCount(res.data.count);
+
+      setVentas(res.data?.results || []);
+      setCount(res.data?.count || 0);
+
     } catch (err) {
       console.error("Error cargando ventas", err);
+      setError("Error al cargar ventas");
+    } finally {
+      setLoading(false);
     }
   };
 
+  if (loading) {
+    return (
+      <div className="aduanas-loading">
+        Cargando ventas históricas...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="aduanas-error">
+        {error}
+      </div>
+    );
+  }
+
   return (
-    <div className="p-4 text-white">
+    <div className="aduanas-table-card">
 
       {/* HEADER */}
-      <h2 className="text-2xl font-bold mb-4">
-        Ventas Históricas
-      </h2>
+      <div className="aduanas-table-top">
+        <div>
+          <p className="table-mini-label">COMERCIAL</p>
+          <h2 className="table-title">Ventas Históricas</h2>
+        </div>
+      </div>
 
-      {/* TABLE WRAPPER */}
-      <div className="comercial-table-container">
+      {/* TABLE */}
+      <div className="aduanas-table-container">
 
-        <table className="comercial-table">
+        <table className="aduanas-table">
+
           <thead>
             <tr>
               <th>Producto</th>
@@ -45,37 +74,55 @@ export default function Ventas() {
           <tbody>
             {ventas.map((v) => (
               <tr key={v.id}>
-                <td>{v.producto_nombre}</td>
-                <td>{v.distribuidor_nombre}</td>
-                <td>{v.cantidad_unidades}</td>
-                <td>{v.total_venta_usd}</td>
-                <td>{v.fecha_venta}</td>
+
+                <td>
+                  {v.producto_nombre}
+                </td>
+
+                <td>
+                  {v.distribuidor_nombre}
+                </td>
+
+                <td>
+                  {v.cantidad_unidades}
+                </td>
+
+                <td className="hs-code">
+                  ${Number(v.total_venta_usd || 0).toFixed(2)}
+                </td>
+
+                <td className="date-cell">
+                  {v.fecha_venta}
+                </td>
+
               </tr>
             ))}
           </tbody>
+
         </table>
 
       </div>
 
       {/* PAGINACIÓN */}
-      <div className="comercial-pagination">
+      <div className="form-actions" style={{ justifyContent: "center", marginTop: "20px" }}>
 
         <button
           disabled={page === 1}
           onClick={() => setPage(page - 1)}
-          className="comercial-btn"
+          className="form-btn"
+          style={{ opacity: page === 1 ? 0.5 : 1 }}
         >
           Anterior
         </button>
 
-        <span className="comercial-page-info">
+        <span style={{ padding: "0 15px", color: "#8A8881" }}>
           Página {page}
         </span>
 
         <button
           disabled={ventas.length === 0}
           onClick={() => setPage(page + 1)}
-          className="comercial-btn"
+          className="form-btn"
         >
           Siguiente
         </button>

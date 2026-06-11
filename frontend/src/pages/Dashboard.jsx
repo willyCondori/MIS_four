@@ -1,53 +1,109 @@
-import { useState } from "react";
-import Sidebar from "../components/layout/Sidebar";
+import { useEffect, useState } from "react";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  CartesianGrid,
+  BarChart,
+  Bar,
+} from "recharts";
 
-const cards = [
-  {
-    icon: "ti-users",
-    title: "Clientes",
-    desc: "Gestión completa de contactos, cuentas y relaciones comerciales activas.",
-    stat: "2,847", statLabel: "Registros", status: "Activo",
-  },
-  {
-    icon: "ti-chart-bar",
-    title: "Ventas",
-    desc: "Pipeline de oportunidades, forecasting y seguimiento de cierres.",
-    stat: "$1.2M", statLabel: "Pipeline", status: "Activo",
-  },
-  {
-    icon: "ti-bolt",
-    title: "Automatización",
-    desc: "Flujos inteligentes que eliminan tareas repetitivas y aceleran procesos.",
-    stat: "48", statLabel: "Flujos activos", status: "Corriendo",
-  },
-  {
-    icon: "ti-mail",
-    title: "Campañas",
-    desc: "Email marketing, seguimientos automáticos y análisis de conversión.",
-    stat: "94%", statLabel: "Entregabilidad", status: "Activo",
-  },
-  {
-    icon: "ti-report-analytics",
-    title: "Reportes",
-    desc: "Dashboards en tiempo real con KPIs y métricas de negocio.",
-    stat: "12", statLabel: "Reportes", status: "Sincronizado",
-  },
-  {
-    icon: "ti-settings",
-    title: "Configuración",
-    desc: "Integración con herramientas, permisos y personalización del workspace.",
-    stat: "—", statLabel: "Sistema", status: "Estable",
-  },
-];
+import { getVentas, getReporteVentasPais, getOportunidades } from "../services/comercialService";
 
-const stats = [
-  { n: "2.8K+", label: "Clientes activos" },
-  { n: "$1.2M", label: "Pipeline total" },
-  { n: "98%",   label: "Uptime del sistema" },
-];
+const VentasHistoricasDashboard = () => {
+  const [ventas, setVentas] = useState([]);
+  const [ventasPais, setVentasPais] = useState([]);
+  const [page] = useState(1);
+  const [oportunidades, setOportunidades] = useState([]);
 
-export default function Dashboard() {
-  const [hovered, setHovered] = useState(null);
+  useEffect(() => {
+    fetchVentas();
+    fetchPaises();
+    fetchOportunidades();
+  }, []);
+
+  const fetchOportunidades = async () => {
+    try {
+      const res = await getOportunidades();
+
+      const data = Array.isArray(res.data?.results)
+        ? res.data.results
+        : Array.isArray(res.data)
+        ? res.data
+        : [];
+
+      setOportunidades(data);
+    } catch (error) {
+      console.error("Error CRM:", error);
+      setOportunidades([]);
+    }
+  };
+
+  // =========================
+  // VENTAS HISTÓRICAS (LINEA)
+  // =========================
+  const fetchVentas = async () => {
+    try {
+      const res = await getVentas(page);
+
+      const data = Array.isArray(res.data?.results)
+        ? res.data.results
+        : Array.isArray(res.data)
+        ? res.data
+        : [];
+
+      // Agrupar por fecha
+      const agrupado = data.reduce((acc, v) => {
+        const fecha = v.fecha_venta?.split("T")[0] || "sin-fecha";
+
+        if (!acc[fecha]) acc[fecha] = 0;
+
+        acc[fecha] += Number(v.total_venta_usd || 0);
+
+        return acc;
+      }, {});
+
+      const chartData = Object.entries(agrupado).map(([fecha, total]) => ({
+        fecha,
+        total,
+      }))
+      .sort(
+        (a, b) =>
+          new Date(a.fecha) - new Date(b.fecha)
+      );
+
+      setVentas(chartData);
+    } catch (error) {
+      console.error("Error ventas:", error);
+      setVentas([]);
+    }
+  };
+
+  // =========================
+  // VENTAS POR PAÍS (BARRAS)
+  // =========================
+  const fetchPaises = async () => {
+    try {
+      const res = await getReporteVentasPais();
+
+      const formatted = Array.isArray(res.data)
+        ? res.data
+            .map((p) => ({
+              pais: p.nombre,
+              ventas: Number(p.total_vendido || 0),
+            }))
+            .sort((a, b) => b.ventas - a.ventas)
+        : [];
+
+      setVentasPais(formatted);
+    } catch (error) {
+      console.error("Error países:", error);
+      setVentasPais([]);
+    }
+  };
 
   return (
     <div className="dashboard-page">
@@ -56,59 +112,129 @@ export default function Dashboard() {
       <header className="dashboard-header">
         <div>
           <p className="header-eyebrow">CRM INTELLIGENCE</p>
-          <h1 className="main-title">DASHBOARD</h1>
+          <h1 className="main-title">VENTAS ANALYTICS</h1>
           <div className="header-accent-line" />
           <p className="main-description">
-            Plataforma centralizada de gestión empresarial.
+            Análisis de ventas históricas y distribución por país.
           </p>
-        </div>
-        <div className="stats-bar">
-          {stats.map((s) => (
-            <div key={s.label} className="stat-item">
-              <span className="stat-n">{s.n}</span>
-              <span className="stat-label">{s.label}</span>
-            </div>
-          ))}
         </div>
       </header>
 
-      {/* SECTION LABEL */}
-      <div className="section-label">
-        <span className="section-label-text">MÓDULOS DEL SISTEMA</span>
-        <div className="section-label-line" />
-      </div>
-
-      {/* GRID */}
+      {/* ========================= */}
+      {/* GRÁFICO 1: LINEA VENTAS */}
+      {/* ========================= */}
       <div className="dashboard-grid">
-        {cards.map((card, i) => (
-          <div
-            key={card.title}
-            className="dashboard-card"
-            style={{ animationDelay: `${i * 60}ms` }}
-          >
-            <div className="dashboard-card-line" />
-            <div className="dashboard-card-top">
-              <div className="dashboard-icon">
-                <i className={`ti ${card.icon}`} aria-hidden="true" />
-              </div>
-              <i className="ti ti-arrow-right dashboard-arrow" aria-hidden="true" />
-            </div>
-            <h3 className="dashboard-card-title">{card.title}</h3>
-            <p className="dashboard-card-desc">{card.desc}</p>
-            <div className="dashboard-card-footer">
-              <div className="dashboard-status-row">
-                <div className="dashboard-status-dot" />
-                <span className="dashboard-status-text">{card.status}</span>
-              </div>
-              <div className="dashboard-stat-badge">
-                <span className="dashboard-stat-badge-n">{card.stat}</span>
-                <span className="dashboard-stat-badge-label">{card.statLabel}</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
+        <div
+          className="dashboard-card"
+          style={{ width: "100%", gridColumn: "1 / -1" }}
+        >
+          <div className="dashboard-card-line" />
 
+          <h3 className="dashboard-card-title">
+            Evolución de Ventas (USD)
+          </h3>
+
+          <p className="dashboard-card-desc">
+            Comportamiento de ventas agrupadas por día.
+          </p>
+
+          <div style={{ width: "100%", height: 380 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={ventas}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis
+                  dataKey="fecha"
+                  tick={{ fill: "#fff", fontSize: 12 }}
+                />
+                <YAxis tick={{ fill: "#fff" }} />
+                <Tooltip />
+                <Line
+                  type="monotone"
+                  dataKey="total"
+                  stroke="#22c55e"
+                  strokeWidth={3}
+                  dot={{ r: 3 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* ========================= */}
+        {/* GRÁFICO 2: BARRAS PAÍSES */}
+        {/* ========================= */}
+        <div
+          className="dashboard-card"
+          style={{ width: "100%", gridColumn: "1 / -1" }}
+        >
+          <div className="dashboard-card-line" />
+
+          <h3 className="dashboard-card-title">
+            Ventas por País (USD)
+          </h3>
+
+          <p className="dashboard-card-desc">
+            Distribución geográfica del total vendido.
+          </p>
+
+          <div style={{ width: "100%", height: 380 }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={ventasPais}>
+                <XAxis
+                  dataKey="pais"
+                  tick={{ fill: "#fff", fontSize: 12 }}
+                />
+                <YAxis tick={{ fill: "#fff" }} />
+                <Tooltip />
+                <Bar dataKey="ventas" fill="#3b82f6" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+      {/* ========================= */}
+      {/* CRM PIPELINE (KANBAN) */}
+      {/* ========================= */}
+
+      <div className="dashboard-card" style={{ width: "100%", marginTop: 20 }}>
+        <div className="dashboard-card-line" />
+
+        <h3 className="dashboard-card-title">
+          CRM Pipeline de Oportunidades
+        </h3>
+
+        <p className="dashboard-card-desc">
+          Distribuidores en flujo de ventas (Lead → Cerrado)
+        </p>
+
+        <div className="kanban-grid">
+          {["lead", "contactado", "negociacion", "cerrado", "perdido"].map(
+            (estado) => (
+              <div key={estado} className="kanban-column">
+                <h4>{estado.toUpperCase()}</h4>
+
+                {oportunidades
+                  .filter((o) => o.estado === estado)
+                  .map((o) => (
+                    <div key={o.id} className="kanban-card">
+                      <p className="kanban-title">{o.titulo}</p>
+
+                      <p className="kanban-sub">
+                        {o.distribuidor?.nombre || "Distribuidor"}
+                      </p>
+
+                      <p className="kanban-value">
+                        ${Number(o.monto_estimado).toLocaleString()}
+                      </p>
+                    </div>
+                  ))}
+              </div>
+            )
+          )}
+        </div>
+      </div>
     </div>
   );
-}
+};
+
+export default VentasHistoricasDashboard;
