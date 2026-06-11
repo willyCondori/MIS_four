@@ -13,14 +13,14 @@ from rest_framework.response import Response
 from .models import Campania
 from .serializers import CampaniaSerializer
 from datetime import date
-
+from rest_framework.permissions import IsAuthenticated
 from usuarios.permissions import EsAdministrador
 
 # =========================
 # VIEWSET PRINCIPAL
 # =========================
 class VentaHistoricaViewSet(viewsets.ModelViewSet):
-    permission_classes = [AllowAny]
+    permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
         return VentaHistorica.objects.select_related(
@@ -37,7 +37,8 @@ class VentaHistoricaViewSet(viewsets.ModelViewSet):
 # =========================
 # REPORTE POR PAÍS
 # =========================
-
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def reporte_ventas_por_pais(request):
     paises = PaisDestino.objects.annotate(
         total_vendido=Coalesce(
@@ -50,6 +51,7 @@ def reporte_ventas_por_pais(request):
     return JsonResponse(list(paises), safe=False)
 
 @api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def listar_campanias(request):
     campanias = Campania.objects.all().order_by("-creado_en")
     serializer = CampaniaSerializer(campanias, many=True)
@@ -57,6 +59,7 @@ def listar_campanias(request):
 
 
 @api_view(["POST"])
+@permission_classes([IsAuthenticated])
 def crear_campania(request):
     serializer = CampaniaSerializer(data=request.data)
     if serializer.is_valid():
@@ -100,6 +103,7 @@ def reporte_campanias(request):
     return Response(data)
 
 @api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def detalle_campania(request, pk):
 
     campania = Campania.objects.get(pk=pk)

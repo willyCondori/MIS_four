@@ -84,7 +84,7 @@ const ROLES = {
       path: "/reportes",
       roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
     },
-  ]
+  ];
 
 export default function Sidebar({ open, setOpen }) {
   const navigate = useNavigate();
