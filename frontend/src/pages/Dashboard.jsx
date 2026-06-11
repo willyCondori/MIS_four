@@ -11,17 +11,36 @@ import {
   Bar,
 } from "recharts";
 
-import { getVentas, getReporteVentasPais } from "../services/comercialService";
+import { getVentas, getReporteVentasPais, getOportunidades } from "../services/comercialService";
 
 const VentasHistoricasDashboard = () => {
   const [ventas, setVentas] = useState([]);
   const [ventasPais, setVentasPais] = useState([]);
   const [page] = useState(1);
+  const [oportunidades, setOportunidades] = useState([]);
 
   useEffect(() => {
     fetchVentas();
     fetchPaises();
+    fetchOportunidades();
   }, []);
+
+  const fetchOportunidades = async () => {
+    try {
+      const res = await getOportunidades();
+
+      const data = Array.isArray(res.data?.results)
+        ? res.data.results
+        : Array.isArray(res.data)
+        ? res.data
+        : [];
+
+      setOportunidades(data);
+    } catch (error) {
+      console.error("Error CRM:", error);
+      setOportunidades([]);
+    }
+  };
 
   // =========================
   // VENTAS HISTÓRICAS (LINEA)
@@ -50,7 +69,11 @@ const VentasHistoricasDashboard = () => {
       const chartData = Object.entries(agrupado).map(([fecha, total]) => ({
         fecha,
         total,
-      }));
+      }))
+      .sort(
+        (a, b) =>
+          new Date(a.fecha) - new Date(b.fecha)
+      );
 
       setVentas(chartData);
     } catch (error) {
@@ -169,7 +192,47 @@ const VentasHistoricasDashboard = () => {
           </div>
         </div>
       </div>
+      {/* ========================= */}
+      {/* CRM PIPELINE (KANBAN) */}
+      {/* ========================= */}
 
+      <div className="dashboard-card" style={{ width: "100%", marginTop: 20 }}>
+        <div className="dashboard-card-line" />
+
+        <h3 className="dashboard-card-title">
+          CRM Pipeline de Oportunidades
+        </h3>
+
+        <p className="dashboard-card-desc">
+          Distribuidores en flujo de ventas (Lead → Cerrado)
+        </p>
+
+        <div className="kanban-grid">
+          {["lead", "contactado", "negociacion", "cerrado", "perdido"].map(
+            (estado) => (
+              <div key={estado} className="kanban-column">
+                <h4>{estado.toUpperCase()}</h4>
+
+                {oportunidades
+                  .filter((o) => o.estado === estado)
+                  .map((o) => (
+                    <div key={o.id} className="kanban-card">
+                      <p className="kanban-title">{o.titulo}</p>
+
+                      <p className="kanban-sub">
+                        {o.distribuidor?.nombre || "Distribuidor"}
+                      </p>
+
+                      <p className="kanban-value">
+                        ${Number(o.monto_estimado).toLocaleString()}
+                      </p>
+                    </div>
+                  ))}
+              </div>
+            )
+          )}
+        </div>
+      </div>
     </div>
   );
 };

@@ -326,3 +326,44 @@
   border: 1px solid #00c8ff;
   background: rgba(0,200,255,0.08);
 }
+.kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.kanban-column {
+  background: #111;
+  padding: 10px;
+  border-radius: 10px;
+  min-height: 300px;
+}
+
+.kanban-column h4 {
+  color: #fff;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.kanban-card {
+  background: #1f1f1f;
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  color: white;
+}
+
+.kanban-title {
+  font-weight: bold;
+}
+
+.kanban-sub {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.kanban-value {
+  color: #22c55e;
+  font-weight: bold;
+}

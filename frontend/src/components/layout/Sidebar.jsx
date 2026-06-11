@@ -19,6 +19,7 @@ const ROLES = {
   OPERADOR: "Operador",
 };
 
+<<<<<<< HEAD
 const modules = [
   {
     title: "Dashboard",
@@ -90,6 +91,17 @@ const modules = [
     path: "/geografico/mapa",
     roles: [ROLES.ADMINISTRADOR, ROLES.GERENTE],
   },
+=======
+  { title: "Empresas",       icon: <FaBuilding />,    path: "/empresas" },
+  { title: "Distribuidores", icon: <FaUsers />,        path: "/distribuidores" },
+  { title: "Productos",      icon: <FaBox />,          path: "/productos" },
+  { title: "Logística",      icon: <FaTruck />,        path: "/logistica" },
+  { title: "Geográfico",     icon: <FaMapMarkedAlt />, path: "/geografico" },
+  { title: "Comercial",      icon: <FaChartLine />,    path: "/comercial" },
+  { title: "Aduanas",        icon: <FaFileInvoice />,  path: "/aduanas" },
+  { title: "Motor IA",       icon: <FaRobot />,        path: "/Prediccion" },
+  { title: "Reportes",       icon: <FaFileExport />,   path: "/reportes" },
+>>>>>>> versionFinal
 ];
 
 export default function Sidebar({ open, setOpen }) {

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { getCampaniasReporte  } from "../../services/comercialService";
+import { getCampaniasReporte } from "../../services/comercialService";
+import { useNavigate } from "react-router-dom";
 
 const CampaniasReporte = () => {
   const [data, setData] = useState([]);
@@ -7,52 +8,66 @@ const CampaniasReporte = () => {
   useEffect(() => {
     fetchData();
   }, []);
+  const navigate = useNavigate();
 
   const fetchData = async () => {
-    const res = await getCampaniasReporte ();
+    const res = await getCampaniasReporte();
     setData(Array.isArray(res.data) ? res.data : []);
   };
 
   return (
-    <div className="p-6 text-white">
-      <h1 className="text-2xl font-bold mb-4 text-cyan-300">
-        Reporte de Campañas vs Ventas
-      </h1>
+    // Aplicamos el contenedor principal
+    <div className="aduanas-table-card">
+      <div className="aduanas-table-top">
+        <div>
+          <h2 className="table-title">Reporte Campañas</h2>
+        </div>
+      </div>
 
-      <table className="w-full border border-gray-700">
-        <thead>
-          <tr className="bg-gray-800">
-            <th>Campaña</th>
-            <th>Objetivo</th>
-            <th>Ventas</th>
-            <th>Diferencia</th>
-            <th>Estado</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {data.map((c) => (
-            <tr
-              key={c.id}
-              className="border-t border-gray-700 text-center"
-            >
-              <td>{c.nombre}</td>
-              <td>${c.objetivo_ventas}</td>
-              <td>${c.ventas_reales || 0}</td>
-              <td className={c.cumplido ? "text-green-400" : "text-red-400"}>
-                ${c.diferencia || 0}
-              </td>
-              <td>
-                {c.cumplido ? (
-                  <span className="text-green-400">✔ Cumplida</span>
-                ) : (
-                  <span className="text-red-400">✘ No cumplida</span>
-                )}
-              </td>
+      <div className="comercial-card comercial-table-container">
+        <table className="aduanas-table">
+          <thead>
+            <tr>
+              <th>Campaña</th>
+              <th>Objetivo</th>
+              <th>Ventas</th>
+              <th>Diferencia</th>
+              <th>Estado</th>
+              <th>Detalles</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+
+          <tbody>
+            {data.map((c) => (
+              <tr key={c.id}>
+                <td>{c.nombre}</td>
+                <td>${c.objetivo_ventas?.toLocaleString()}</td>
+                <td>${c.ventas_reales?.toLocaleString() || 0}</td>
+                <td className={c.cumplido ? "text-green-400" : "text-red-400"}>
+                  ${c.diferencia?.toLocaleString() || 0}
+                </td>
+                <td>
+                  {c.cumplido ? (
+                    <span className="comercial-badge">✔ Cumplida</span>
+                  ) : (
+                    <span className="comercial-badge !bg-red-500/10 !text-red-400">
+                      ✘ No cumplida
+                    </span>
+                  )}
+                </td>
+                <td>
+                  <button
+                    className="btn-primary"
+                    onClick={() => navigate(`/comercial/campanias/${c.id}/estadisticas/`)}
+                  >
+                    Ver Estadísticas
+                  </button>
+              </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };

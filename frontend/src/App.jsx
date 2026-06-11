@@ -34,6 +34,7 @@ import ReporteVentasPais from "./pages/comercial/ReporteVentasPais";
 import Comercial from "./pages/comercial/Comercial";
 import Campanias from "./pages/comercial/Campanias";
 import CampaniasReporte from "./pages/comercial/CampaniasReporte";
+import CampaniaDetalle from "./pages/comercial/CampaniaDetalle";
 
 // DISTRIBUIDORES
 import Distribuidor from "./pages/distribuidores/Distribuidor";
@@ -81,6 +82,9 @@ import DashboardPrediccion from "./pages/prediccion/DashboardPrediccion";
 import EntrenarModelo from "./pages/prediccion/EntrenarModelo";
 import PrediccionVentas from "./pages/prediccion/PrediccionVentas";
 import TopProductos from "./pages/prediccion/TopProductos";
+
+// REPORTES
+import Reportes from "./pages/reportes/Reportes";
 
 export default function App() {
   return (
@@ -131,6 +135,7 @@ export default function App() {
           <Route path="reporte-pais" element={<ReporteVentasPais />} />
           <Route path="campanias" element={<Campanias />} />
           <Route path="campanias/reporte" element={<CampaniasReporte />} />
+          <Route path="campanias/:id/estadisticas" element={<CampaniaDetalle />} />        
         </Route>
 
         {/* DISTRIBUIDORES */}
@@ -185,6 +190,8 @@ export default function App() {
           <Route path="ventas" element={<PrediccionVentas />} />
           <Route path="top-productos" element={<TopProductos />} />
         </Route>
+        
+        <Route path="reportes" element={<Reportes />} />
 
       </Route>
     </Routes>
