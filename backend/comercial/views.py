@@ -1,5 +1,5 @@
 from rest_framework import viewsets
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from django.http import JsonResponse
 from django.db.models import Sum, Value, FloatField, DecimalField
 from django.db.models.functions import Coalesce
@@ -8,10 +8,11 @@ from .serializers import VentaHistoricaReadSerializer, VentaHistoricaWriteSerial
 from .models import VentaHistorica
 from geografico.models import PaisDestino
 
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view, permission_classes
 from rest_framework.response import Response
 from .models import Campania
 from .serializers import CampaniaSerializer
+from usuarios.permissions import EsAdministrador
 
 # =========================
 # VIEWSET PRINCIPAL
@@ -64,6 +65,10 @@ def crear_campania(request):
     return Response(serializer.errors, status=400)
 
 @api_view(["GET"])
+@permission_classes([
+    IsAuthenticated,
+    EsAdministrador
+])
 def reporte_campanias(request):
 
     data = []

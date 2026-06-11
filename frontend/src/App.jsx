@@ -3,6 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Layout from "./components/layout/Layout";
 
+import Login from "./pages/Login";
+
 // ADUANAS
 import Aduanas from "./pages/aduanas/Aduanas";
 
@@ -83,11 +85,11 @@ import TopProductos from "./pages/prediccion/TopProductos";
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Login />} />
 
       {/* LAYOUT GLOBAL */}
       <Route element={<Layout />}>
         
-        <Route path="/" element={<Dashboard />} />
         <Route path="/dashboard" element={<Dashboard />} />
 
         {/* ADUANAS */}
