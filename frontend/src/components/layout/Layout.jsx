@@ -1,6 +1,7 @@
 import Sidebar from "./Sidebar";
 import { useState, useEffect } from "react";
 import { Outlet } from "react-router-dom";
+import ProtectedRoute from "../ProtectedRoute";
 
 export default function Layout() {
   const [open, setOpen] = useState(window.innerWidth > 768);

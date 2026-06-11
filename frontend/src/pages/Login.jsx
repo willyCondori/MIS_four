@@ -12,7 +12,11 @@ export default function Login() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const token = localStorage.getItem("access_token");
 
+  if (token) {
+    return <Navigate to="/dashboard" replace />;
+  }
   const handleChange = (e) => {
     setForm({
       ...form,
